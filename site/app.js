@@ -535,26 +535,29 @@
     }
 
     var hasAfdian = isSafeHttpUrl(contactCfg.afdianUrl);
-    var hasSponsorQr = isSafeAssetOrHttpUrl(contactCfg.sponsorQrUrl);
-    if (hasAfdian || hasSponsorQr) {
-      var spBox = document.getElementById('sponsor-box');
-      var spTitle = document.getElementById('sponsor-title');
-      var spDesc = document.getElementById('sponsor-desc');
-      var spLink = document.getElementById('sponsor-link');
-      var spQrWrap = document.getElementById('sponsor-qr-wrap');
-      var spQrImg = document.getElementById('sponsor-qr-img');
+    var qrUrl = contactCfg.coffeeQrUrl || contactCfg.sponsorQrUrl;
+    var coffeeTitle = contactCfg.coffeeTitle || contactCfg.sponsorTitle;
+    var coffeeDesc = contactCfg.coffeeDesc || contactCfg.sponsorDesc;
+    var hasCoffeeQr = isSafeAssetOrHttpUrl(qrUrl);
+    if (hasAfdian || hasCoffeeQr) {
+      var coffeeCard = document.getElementById('coffee-card');
+      var coffeeTitleEl = document.getElementById('coffee-title');
+      var coffeeDescEl = document.getElementById('coffee-desc');
+      var coffeeLinkEl = document.getElementById('coffee-link');
+      var coffeeQrWrap = document.getElementById('coffee-qr-wrap');
+      var coffeeQrImg = document.getElementById('coffee-qr-img');
 
-      if (spTitle && contactCfg.sponsorTitle) spTitle.textContent = contactCfg.sponsorTitle;
-      if (spDesc && contactCfg.sponsorDesc) spDesc.textContent = contactCfg.sponsorDesc;
-      if (hasAfdian && spLink) {
-        spLink.href = contactCfg.afdianUrl.trim();
-        spLink.classList.remove('is-hidden');
+      if (coffeeTitleEl && coffeeTitle) coffeeTitleEl.textContent = coffeeTitle;
+      if (coffeeDescEl && coffeeDesc) coffeeDescEl.textContent = coffeeDesc;
+      if (hasAfdian && coffeeLinkEl) {
+        coffeeLinkEl.href = contactCfg.afdianUrl.trim();
+        coffeeLinkEl.classList.remove('is-hidden');
       }
-      if (hasSponsorQr && spQrWrap && spQrImg) {
-        spQrImg.src = contactCfg.sponsorQrUrl.trim();
-        spQrWrap.classList.remove('is-hidden');
+      if (hasCoffeeQr && coffeeQrWrap && coffeeQrImg) {
+        coffeeQrImg.src = qrUrl.trim();
+        coffeeQrWrap.classList.remove('is-hidden');
       }
-      if (spBox) spBox.classList.remove('is-hidden');
+      if (coffeeCard) coffeeCard.classList.remove('is-hidden');
     }
   }
 

@@ -19,7 +19,7 @@ window.SLIDESAVER_SITE_CONFIG = {
     // 2) 推荐填 GitHub Releases 直链，例如：'https://github.com/你的用户名/SlideSaver/releases/latest/download/SlideSaver-v1.3.2.zip'
     zipUrl: './downloads/SlideSaver-v1.3.2.zip',
     zipFileName: 'SlideSaver-v1.3.2.zip',
-    zipSizeHint: '约 258 KB · 含完整离线扩展包',
+    zipSizeHint: '约 262 KB · 含完整离线扩展包',
 
     // Microsoft Edge 扩展商店链接（留空则自动隐藏；过审后填入链接即可自动亮出“Edge 商店一键安装”主入口！）
     edgeStoreUrl: '',
@@ -61,9 +61,9 @@ window.SLIDESAVER_SITE_CONFIG = {
     wechatId: '',       // 如不公开个人微信号，保持留空即可自动隐藏
     bilibiliUrl: '',    // 例如 'https://space.bilibili.com/你的UID'
     xiaohongshuUrl: '', // 例如 'https://www.xiaohongshu.com/user/profile/...'
-    sponsorQrUrl: './assets/sponsor-wechat.jpg',
-    sponsorTitle: '请 Ti.Ki 喝杯冰美式 ☕',
-    sponsorDesc: 'SlideSaver 永久免费开源。如果有帮助你顺利度过期末周，欢迎微信扫码随缘投喂~',
+    coffeeQrUrl: './assets/coffee-qr.jpg',
+    coffeeTitle: '请 Ti.Ki 喝杯冰美式 ☕',
+    coffeeDesc: 'SlideSaver 永久免费开源。如果有帮助你顺利度过期末周，欢迎微信扫码随缘投喂~',
     afdianUrl: ''       // 可选：爱发电赞赏主页
   }
 };

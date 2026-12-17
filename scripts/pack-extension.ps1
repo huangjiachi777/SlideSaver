@@ -30,6 +30,7 @@ $IncludeItems = @(
   'manifest.json',
   'popup.html',
   'LICENSE',
+  'DISCLAIMER.md',
   'PRIVACY.md',
   '_locales',
   'css',
