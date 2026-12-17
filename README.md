@@ -122,7 +122,7 @@ SlideSaver 目前原生支持 **集美大学智慧教学平台（`kt.jmu.edu.cn`
 
 SlideSaver **永久免费开源**。如果这个小工具陪你顺利熬过了期末周、帮你省下了不少截屏和整理错题的时间，欢迎给仓库点一颗免费的 **Star ⭐**，或请作者喝杯冰美式 ☕。
 
-<img src="./site/assets/sponsor-wechat.jpg" alt="微信赞赏码" width="200" />
+<img src="./site/assets/coffee-qr.jpg" alt="微信赞赏码" width="200" />
 
 - 高校平台定制、浏览器扩展开发与合作交流，请联系 [tiki0208@163.com](mailto:tiki0208@163.com)。
 - 交流与答疑可加入 **QQ 群** `674937130`。
