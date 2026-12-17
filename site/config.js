@@ -25,7 +25,7 @@ window.SLIDESAVER_SITE_CONFIG = {
     edgeStoreUrl: '',
 
     // 开源仓库地址（留空则隐藏 GitHub 链接）
-    githubRepoUrl: ''
+    githubRepoUrl: 'https://github.com/huangjiachi777/SlideSaver'
   },
 
   // 视频教程配置（三选一填写即可；若都留空，页面会显示引导文案）
@@ -50,7 +50,7 @@ window.SLIDESAVER_SITE_CONFIG = {
     // 新学校适配申请表单链接（如与上方共用同一问卷，保持留空即可，避免出现两个重复按钮）
     schoolAdaptUrl: '',
     // GitHub Issues 链接（可选）
-    githubIssuesUrl: ''
+    githubIssuesUrl: 'https://github.com/huangjiachi777/SlideSaver/issues'
   },
 
   // 个人联系与社群渠道（按需填写，留空的卡片会自动隐藏）
