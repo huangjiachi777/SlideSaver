@@ -1,0 +1,14 @@
+{
+  "extensionName": {
+    "message": "SlideSaver · 智慧教学 PPT 与测试助手",
+    "description": "Extension name"
+  },
+  "extensionDescription": {
+    "message": "支持集美大学智慧教学平台（kt.jmu.edu.cn）与课堂派的互动课件导出（含 A4 笔记讲义版）、已交卷测试与互动答题导出（Markdown / 原生 Word / 直出 PDF），以及全站极简 DDL 悬浮提醒与日历导出。",
+    "description": "Extension description"
+  },
+  "actionTitle": {
+    "message": "SlideSaver · 智慧教学复习助手",
+    "description": "Action tooltip title"
+  }
+}

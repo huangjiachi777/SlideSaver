@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SlideSaver · 智慧教学复习助手</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      width: 320px;
+      margin: 0;
+      padding: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+      color: #1f2937;
+      background: #f8fafc;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .header img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .status-badge.ready {
+      color: #047857;
+      background: #d1fae5;
+    }
+    .status-badge.exam {
+      color: #1d4ed8;
+      background: #dbeafe;
+    }
+    .status-badge.interact {
+      color: #0f766e;
+      background: #ccfbf1;
+    }
+    .status-badge.urgent {
+      color: #be123c;
+      background: #ffe4e6;
+    }
+    .status-badge.idle {
+      color: #64748b;
+      background: #f1f5f9;
+    }
+    .status-badge.error {
+      color: #b91c1c;
+      background: #fee2e2;
+    }
+    .title-text {
+      font-weight: 600;
+      color: #0f172a;
+      word-break: break-all;
+      margin: 0 0 6px;
+    }
+    .title-text:empty {
+      display: none;
+    }
+    .hint-text {
+      margin: 0;
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.5;
+    }
+    .field {
+      margin-top: 10px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+    select {
+      width: 100%;
+      height: 32px;
+      padding: 0 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 12px;
+      color: #1e293b;
+      background: #ffffff;
+    }
+    .btn {
+      width: 100%;
+      height: 34px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+    .btn-primary {
+      color: #ffffff;
+      background: #2563eb;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: #1d4ed8;
+    }
+    .btn-primary:disabled {
+      background: #93c5fd;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      color: #334155;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn-row .btn {
+      margin-top: 0;
+      flex: 1;
+      height: 32px;
+      font-size: 12px;
+    }
+    .ddl-list {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ddl-row {
+      padding: 7px 9px;
+      border: 1px solid #f1f5f9;
+      border-radius: 7px;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .ddl-row:hover {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+    .ddl-row-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ddl-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: #94a3b8;
+    }
+    .ddl-dot.is-urgent { background: #e11d48; }
+    .ddl-dot.is-soon { background: #d97706; }
+    .ddl-dot.is-upcoming { background: #2563eb; }
+    .ddl-item-title {
+      flex: 1;
+      min-width: 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #0f172a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ddl-cd {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 600;
+      color: #475569;
+    }
+    .ddl-cd.is-urgent { color: #be123c; }
+    .ddl-cd.is-soon { color: #b45309; }
+    .ddl-cd.is-upcoming { color: #1d4ed8; }
+    .ddl-item-meta {
+      margin-top: 2px;
+      padding-left: 12px;
+      font-size: 11px;
+      color: #64748b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ddl-more-note {
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+    }
+    .offline-ddl-strip {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: #334155;
+    }
+    .offline-ddl-strip a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+    .offline-ddl-strip a:hover {
+      text-decoration: underline;
+    }
+    .usage-note {
+      margin: 8px 0 6px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 11px;
+      line-height: 1.4;
+      text-align: center;
+    }
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #64748b;
+    }
+    .link-btn {
+      border: none;
+      background: none;
+      padding: 0;
+      color: #2563eb;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .link-btn:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <img src="icons/icon32.png" alt="SlideSaver Logo" />
+    <h1>SlideSaver · 智慧教学复习助手</h1>
+  </div>
+
+  <div class="card">
+    <span id="status-badge" class="status-badge idle">检测中...</span>
+    <p id="item-title" class="title-text"></p>
+    <p id="status-hint" class="hint-text">支持智慧教学平台（kt.jmu.edu.cn）与课堂派的互动课件 PPT、已交卷测试、互动答题导出与 DDL 提醒。</p>
+
+    <!-- PPT Controls -->
+    <div id="ppt-panel">
+      <div class="field">
+        <label for="quality-select">PPT 导出画质 / 版式</label>
+        <select id="quality-select">
+          <option value="high">高清推荐 (JPEG 90%)</option>
+          <option value="lossless">原图无损 (体积较大)</option>
+          <option value="compact">小体积 (JPEG 70%)</option>
+          <option value="handout">A4 笔记讲义版 (2合1+横线)</option>
+        </select>
+      </div>
+      <button id="download-btn" class="btn btn-primary" disabled>下载 PDF</button>
+    </div>
+
+    <!-- Exam & Interactive Quiz Controls -->
+    <div id="exam-panel" style="display:none;">
+      <div class="field">
+        <label for="exam-mode-select">复习模式</label>
+        <select id="exam-mode-select">
+          <option value="review">完整复习版（含作答与得分）</option>
+          <option value="practice">空白刷题版（答案附文末）</option>
+          <option value="wrong">错题本模式（仅未满分题目）</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="exam-format-select">导出格式</label>
+        <select id="exam-format-select">
+          <option value="md">Markdown (.md)</option>
+          <option value="word">Word (.docx)</option>
+          <option value="pdf">PDF (.pdf 直接下载)</option>
+        </select>
+      </div>
+      <button id="exam-export-btn" class="btn btn-primary">导出文档</button>
+    </div>
+
+    <!-- DDL Overview Controls (shown on platform home/course/todo tabs) -->
+    <div id="ddl-panel" style="display:none;">
+      <div id="ddl-list" class="ddl-list"></div>
+      <div id="ddl-more-note" class="ddl-more-note" style="display:none;"></div>
+      <div class="btn-row">
+        <button id="ddl-sync-btn" class="btn btn-primary">一键同步</button>
+        <button id="ddl-open-btn" class="btn btn-secondary">展开面板</button>
+        <button id="ddl-ics-btn" class="btn btn-secondary" style="display:none;">导出日历</button>
+      </div>
+    </div>
+
+    <!-- Compact Cached DDL Strip (shown on non-platform tabs if local cache has tasks) -->
+    <div id="offline-ddl-strip" class="offline-ddl-strip" style="display:none;">
+      <span id="offline-ddl-text"></span>
+      <a href="https://kt.jmu.edu.cn/#/main" target="_blank" rel="noopener noreferrer">打开平台 →</a>
+    </div>
+  </div>
+
+  <div class="usage-note">仅限个人复习，严禁商用 · 请尊重老师劳动成果</div>
+  <div class="footer">
+    <span>SlideSaver · 100% 本地处理</span>
+    <button id="diag-btn" class="link-btn" style="display:none;">复制诊断信息</button>
+  </div>
+
+  <script src="js/todo-radar.js"></script>
+  <script src="js/popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>隐私说明与使用约定 · SlideSaver</title>
+  <link rel="icon" type="image/png" href="./assets/logo.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/logo.png" alt="SlideSaver Logo" class="brand-logo" />
+        <span class="brand-name">SlideSaver</span>
+      </a>
+      <div class="nav-actions">
+        <a href="./index.html" class="btn btn-secondary btn-sm">← 返回官网首页</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="privacy-main">
+    <div class="container container-narrow">
+      <article class="privacy-article">
+        <h1>SlideSaver 隐私说明与使用约定</h1>
+        <p>
+          SlideSaver 的全部文档生成与提醒整理均在你的本地浏览器中完成。导出课件或含附图试卷时，浏览器仅会向教学平台或对应课件图床请求图片资源。扩展<strong>没有</strong>任何自建服务器、数据上传、云端同步或埋点统计服务。
+        </p>
+
+        <div class="pledge-callout">
+          <strong>使用约定与版权声明（请务必遵守）</strong>
+          <p>
+            SlideSaver 为独立第三方学习辅助工具，仅面向已登录账号有权查看的课件与已交卷个人复习回顾页，不绕过未开放标准答案或访问受限的平台规则。通过本插件导出的课件讲义、测试题与错题本<strong>仅限本人日常学习与期末复习使用，严禁任何形式的商业传播、付费倒卖或向公开平台、无关社群二次分发</strong>。每一份教学资料都凝聚着授课教师的心血，请共同尊重老师的劳动成果与知识产权，遵守学校及平台规定。
+          </p>
+        </div>
+
+        <h2>1. 页面数据读取与手动一键同步</h2>
+        <ul>
+          <li>
+            <strong>日常被动读取 + 手动受控只读同步</strong>：扩展仅在受支持的教学平台页面（<code>https://kt.jmu.edu.cn/*</code> 与 <code>https://*.ketangpai.com/*</code>）运行，日常保持被动读取页面自身响应；仅在你<strong>手动点击 DDL 面板或弹窗中的「同步 / 一键同步」按钮</strong>时，才会在当前页面内存中复用你本次已登录会话，向当前教学平台发起受控、低频（最多 3 并发）的只读查询，用于拉取在修课程列表与各科作业/测试/互动答题的真实截止时间和提交状态。扩展绝不自动后台定时爬取，也不保存或外传任何账号密码、Cookie 或 Token。
+          </li>
+          <li>
+            <strong>互动课件播放页</strong>：读取幻灯片图片地址与课件标题，用于本地合成原比例 PDF 或 A4 笔记讲义版 PDF。
+          </li>
+          <li>
+            <strong>已交卷测试详情页与互动答题只读回顾弹窗</strong>：仅在已提交/只读回顾界面读取题目、本人作答、得分与平台已开放的答案解析，用于本地导出 Markdown、原生 Word（<code>.docx</code>）或直接下载的 PDF；扩展不会绕过未开放标准答案的限制，也不会介入正在作答中的测试或互动答题。
+          </li>
+          <li>
+            <strong>后台图片请求与重试策略</strong>：后台图片请求仅限 HTTPS，默认不附带登录凭证（<code>credentials: "omit"</code>），并校验重定向目标仍在白名单域名内。仅当 <code>kt.jmu.edu.cn</code>、<code>ktoss.jmu.edu.cn</code> 或 <code>*.ketangpai.com</code> 返回 HTTP 401/403 时，才对同一地址附带会话重试一次；该重试绝不适用于阿里云与腾讯云通配图床域名。
+          </li>
+        </ul>
+
+        <h2>2. 本机存储（<code>chrome.storage.local</code>）</h2>
+        <p>扩展仅在本机浏览器中保存以下轻量偏好与缓存，卸载扩展或清除扩展数据后将彻底删除：</p>
+        <table class="privacy-table">
+          <thead>
+            <tr>
+              <th>本地键名</th>
+              <th>用途与保存内容</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>jmu_ppt_saver_quality</code></td>
+              <td>上次选择的 PPT 导出画质 / 版式偏好（高清 / 原图无损 / 小体积 / A4 笔记讲义版）。</td>
+            </tr>
+            <tr>
+              <td><code>jmu_exam_saver_mode</code> / <code>jmu_exam_saver_format</code></td>
+              <td>上次选择的测试 / 互动答题导出复习模式与文档格式偏好。</td>
+            </tr>
+            <tr>
+              <td><code>slidesaver_export_history</code></td>
+              <td>本机最近导出记录（上限 300 条，含标题、类型、格式与导出时间），用于显示「✓ 已导出」角标。</td>
+            </tr>
+            <tr>
+              <td><code>slidesaver_course_catalog</code></td>
+              <td>课程活动标题、截止时间与完成状态索引（上限 600 条），用于补全待办页空白测试标题与展示 DDL 倒计时。</td>
+            </tr>
+            <tr>
+              <td><code>slidesaver_todo_cache</code></td>
+              <td>本机轻量待办条目缓存（上限 200 条，仅保留活动 ID、课程名、标题、类型、起止时间与提交状态等非敏感字段）。</td>
+            </tr>
+            <tr>
+              <td><code>slidesaver_todo_ignored</code></td>
+              <td>你手动点击「忽略」的待办项 ID 清单。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>3. 脱敏诊断信息</h2>
+        <p>
+          点击「复制诊断信息」时，扩展仅将版本号、平台名、按钮挂载模式、拦截接口计数、幻灯片页数、画质、测试/互动答题就绪状态、待处理 DDL 数量及是否出错等脱敏字段复制到剪贴板。诊断内容<strong>不含</strong>课程名称、课件或试卷标题、题目正文、页面或图片链接、签名参数及原始错误详情。
+        </p>
+
+        <h2>4. 浏览器权限用途</h2>
+        <table class="privacy-table">
+          <thead>
+            <tr>
+              <th>权限</th>
+              <th>用途</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>storage</code></td>
+              <td>在本机保存导出偏好、已导出记忆、待办/课程标题缓存及忽略清单。</td>
+            </tr>
+            <tr>
+              <td><code>host_permissions</code></td>
+              <td>仅允许扩展后台向 <code>kt.jmu.edu.cn</code>、<code>ktoss.jmu.edu.cn</code>、<code>*.ketangpai.com</code>、<code>*.aliyuncs.com</code>、<code>*.myqcloud.com</code> 请求课件幻灯片与试题附图。</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left"><strong>SlideSaver</strong> · 100% 本地处理 · 仅限个人学习复习，严禁商业传播</div>
+      <div class="footer-right">
+        <a href="./index.html">返回官网首页</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

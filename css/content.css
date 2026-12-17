@@ -1,0 +1,537 @@
+#jmu-ppt-saver-bar.jmu-ppt-bar,
+#jmu-exam-saver-bar.jmu-ppt-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  z-index: 9999;
+}
+
+#jmu-ppt-saver-bar.is-inline {
+  margin-left: 14px;
+}
+
+#jmu-exam-saver-bar.is-exam-header {
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+#jmu-ppt-saver-bar.is-floating,
+#jmu-exam-saver-bar.is-floating {
+  position: fixed;
+  right: 20px;
+  bottom: 76px;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #dcdfe6;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+  backdrop-filter: blur(6px);
+}
+
+#jmu-ppt-saver-bar .jmu-ppt-select,
+#jmu-exam-saver-bar .jmu-ppt-select {
+  height: 30px;
+  padding: 0 8px;
+  font-size: 12px;
+  color: #303133;
+  background: #ffffff;
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+#jmu-ppt-saver-bar .jmu-ppt-select:hover:not(:disabled),
+#jmu-ppt-saver-bar .jmu-ppt-select:focus,
+#jmu-exam-saver-bar .jmu-ppt-select:hover:not(:disabled),
+#jmu-exam-saver-bar .jmu-ppt-select:focus {
+  border-color: #409eff;
+}
+
+#jmu-ppt-saver-bar .jmu-ppt-select:disabled,
+#jmu-exam-saver-bar .jmu-ppt-select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#jmu-ppt-saver-bar .jmu-ppt-btn,
+#jmu-exam-saver-bar .jmu-ppt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 14px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  color: #ffffff;
+  background: #409eff;
+  border: 1px solid #409eff;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+#jmu-ppt-saver-bar .jmu-ppt-btn:hover:not(:disabled),
+#jmu-exam-saver-bar .jmu-ppt-btn:hover:not(:disabled) {
+  background: #66b1ff;
+  border-color: #66b1ff;
+}
+
+#jmu-ppt-saver-bar .jmu-ppt-btn:active:not(:disabled),
+#jmu-exam-saver-bar .jmu-ppt-btn:active:not(:disabled) {
+  background: #3a8ee6;
+  border-color: #3a8ee6;
+}
+
+#jmu-ppt-saver-bar .jmu-ppt-btn:disabled,
+#jmu-ppt-saver-bar .jmu-ppt-btn.is-busy,
+#jmu-exam-saver-bar .jmu-ppt-btn:disabled,
+#jmu-exam-saver-bar .jmu-ppt-btn.is-busy {
+  background: #8cc5ff;
+  border-color: #8cc5ff;
+  cursor: wait;
+}
+
+#jmu-ppt-saver-bar .jmu-ppt-diag-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 10px;
+  font-size: 12px;
+  color: #e6a23c;
+  background: #fdf6ec;
+  border: 1px solid #f5dab1;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#jmu-ppt-saver-bar .jmu-ppt-diag-btn:hover {
+  background: #faecd8;
+}
+
+#jmu-ppt-toast.jmu-ppt-toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translate(-50%, -12px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2147483647;
+  padding: 10px 18px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #ffffff;
+  background: rgba(31, 41, 55, 0.92);
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#jmu-ppt-toast.jmu-ppt-toast.is-error {
+  background: rgba(220, 38, 38, 0.94);
+}
+
+#jmu-ppt-toast.jmu-ppt-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+
+/* ==================== Exported History Badge ==================== */
+.jmu-exported-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #047857;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* ==================== Interactive Quiz Modal Toolbar ==================== */
+#jmu-interact-saver-bar.jmu-interact-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  margin: 10px 0 14px 0;
+  background: #f8fafc;
+  border: 1px solid #dbeafe;
+  border-left: 4px solid #2563eb;
+  border-radius: 6px;
+}
+
+#jmu-interact-saver-bar .jmu-interact-meta {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1e3a8a;
+  margin-right: auto;
+}
+
+#jmu-interact-saver-bar .jmu-ppt-select {
+  height: 30px;
+  padding: 0 8px;
+  font-size: 12px;
+  color: #303133;
+  background: #ffffff;
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#jmu-interact-saver-bar .jmu-ppt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 14px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #ffffff;
+  background: #2563eb;
+  border: 1px solid #2563eb;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#jmu-interact-saver-bar .jmu-ppt-btn:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+/* ==================== Global Minimal DDL Floating Pill & Popover ==================== */
+#jmu-ddl-widget.ss-ddl-root {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9998;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+#jmu-ddl-widget .ss-ddl-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 15px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12), 0 1px 3px rgba(15, 23, 42, 0.06);
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+#jmu-ddl-widget .ss-ddl-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+  border-color: rgba(37, 99, 235, 0.45);
+}
+
+#jmu-ddl-widget .ss-ddl-pill.is-open {
+  border-color: #2563eb;
+  color: #1d4ed8;
+}
+
+#jmu-ddl-widget .ss-ddl-pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+#jmu-ddl-widget .ss-ddl-pill.is-active .ss-ddl-pill-dot {
+  background: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+}
+
+#jmu-ddl-widget .ss-ddl-pill.is-urgent .ss-ddl-pill-dot {
+  background: #e11d48;
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.22);
+}
+
+#jmu-ddl-widget .ss-ddl-popover {
+  width: 356px;
+  max-height: 460px;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18), 0 2px 8px rgba(15, 23, 42, 0.06);
+  backdrop-filter: blur(16px);
+  overflow: hidden;
+}
+
+#jmu-ddl-widget .ss-ddl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px 10px 16px;
+}
+
+#jmu-ddl-widget .ss-ddl-heading {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: 0.2px;
+}
+
+#jmu-ddl-widget .ss-ddl-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#jmu-ddl-widget .ss-ddl-icon-btn {
+  height: 26px;
+  padding: 0 9px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #2563eb;
+  background: #eff6ff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#jmu-ddl-widget .ss-ddl-icon-btn:hover:not(:disabled) {
+  background: #dbeafe;
+}
+
+#jmu-ddl-widget .ss-ddl-icon-btn.is-sync {
+  color: #0f766e;
+  background: #ecfdf5;
+}
+
+#jmu-ddl-widget .ss-ddl-icon-btn.is-sync:hover:not(:disabled) {
+  background: #d1fae5;
+}
+
+#jmu-ddl-widget .ss-ddl-icon-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+#jmu-ddl-widget .ss-ddl-close {
+  width: 26px;
+  height: 26px;
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 18px;
+  line-height: 1;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#jmu-ddl-widget .ss-ddl-close:hover {
+  color: #334155;
+  background: #f1f5f9;
+}
+
+#jmu-ddl-widget .ss-ddl-seg {
+  display: flex;
+  margin: 0 14px 10px 14px;
+  padding: 3px;
+  background: #f1f5f9;
+  border-radius: 8px;
+}
+
+#jmu-ddl-widget .ss-ddl-seg-btn {
+  flex: 1;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+#jmu-ddl-widget .ss-ddl-seg-btn.is-active {
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+#jmu-ddl-widget .ss-ddl-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 10px 8px 10px;
+}
+
+#jmu-ddl-widget .ss-ddl-item {
+  padding: 9px 10px;
+  border-radius: 9px;
+  transition: background-color 0.12s ease;
+}
+
+#jmu-ddl-widget .ss-ddl-item:hover {
+  background: #f8fafc;
+}
+
+#jmu-ddl-widget .ss-ddl-item-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#jmu-ddl-widget .ss-ddl-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #cbd5e1;
+}
+
+#jmu-ddl-widget .ss-ddl-dot.is-urgent { background: #e11d48; }
+#jmu-ddl-widget .ss-ddl-dot.is-soon { background: #f59e0b; }
+#jmu-ddl-widget .ss-ddl-dot.is-upcoming { background: #3b82f6; }
+
+#jmu-ddl-widget .ss-ddl-item-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#jmu-ddl-widget .ss-ddl-item-title:hover {
+  color: #2563eb;
+}
+
+#jmu-ddl-widget .ss-ddl-item-title.is-muted {
+  color: #64748b;
+  font-weight: 500;
+}
+
+#jmu-ddl-widget .ss-ddl-countdown {
+  flex-shrink: 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+#jmu-ddl-widget .ss-ddl-countdown.is-urgent { color: #e11d48; }
+#jmu-ddl-widget .ss-ddl-countdown.is-soon { color: #d97706; }
+#jmu-ddl-widget .ss-ddl-countdown.is-upcoming { color: #2563eb; }
+
+#jmu-ddl-widget .ss-ddl-item-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 3px;
+  padding-left: 15px;
+}
+
+#jmu-ddl-widget .ss-ddl-meta {
+  font-size: 11.5px;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#jmu-ddl-widget .ss-ddl-ops {
+  opacity: 0;
+  transition: opacity 0.12s ease;
+  flex-shrink: 0;
+}
+
+#jmu-ddl-widget .ss-ddl-item:hover .ss-ddl-ops {
+  opacity: 1;
+}
+
+#jmu-ddl-widget .ss-ddl-op-btn {
+  padding: 1px 6px;
+  font-size: 11px;
+  color: #64748b;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#jmu-ddl-widget .ss-ddl-op-btn:hover {
+  color: #0f172a;
+  background: #e2e8f0;
+}
+
+#jmu-ddl-widget .ss-ddl-empty {
+  padding: 28px 16px;
+  text-align: center;
+  font-size: 12.5px;
+  color: #94a3b8;
+}
+
+#jmu-ddl-widget .ss-ddl-sync-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+  background: #2563eb;
+  border: none;
+  border-radius: 7px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#jmu-ddl-widget .ss-ddl-sync-btn:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+#jmu-ddl-widget .ss-ddl-sync-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+#jmu-ddl-widget .ss-ddl-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px 10px 14px;
+  border-top: 1px solid #f1f5f9;
+}
+
+#jmu-ddl-widget .ss-ddl-foot-link {
+  font-size: 11.5px;
+  color: #64748b;
+  background: none;
+  border: none;
+  padding: 0;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#jmu-ddl-widget .ss-ddl-foot-link:hover {
+  color: #2563eb;
+}
