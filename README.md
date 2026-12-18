@@ -8,10 +8,19 @@
 
 互动课件一键存 PDF（含 A4 笔记讲义版） · 已交卷测试 & 互动答题三模式导出 · 全站极简 DDL 提醒
 
+[![Website](https://img.shields.io/badge/%E5%AE%98%E7%BD%91-slidesaver.pages.dev-2563EB?style=flat-square&logo=cloudflarepages&logoColor=white)](https://slidesaver.pages.dev/)
 ![Version](https://img.shields.io/badge/version-v1.3.2-2563EB?style=flat-square)
 ![Browser](https://img.shields.io/badge/Chrome%20%7C%20Edge-Manifest%20V3-0EA5E9?style=flat-square)
 ![Privacy](https://img.shields.io/badge/100%25-%E6%9C%AC%E5%9C%B0%E5%A4%84%E7%90%86-10B981?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-6366F1?style=flat-square)
+
+<p>
+  <strong>🌐 <a href="https://slidesaver.pages.dev/">访问官网（一键下载安装包 + 45 秒安装视频教程）</a></strong>
+  &nbsp;·&nbsp;
+  <a href="#30-秒安装上手">30 秒安装步骤</a>
+  &nbsp;·&nbsp;
+  <a href="https://slidesaver.pages.dev/privacy.html#disclaimer">免责声明与隐私说明</a>
+</p>
 
 </div>
 
@@ -60,8 +69,8 @@ SlideSaver 是一款轻量、免费、开源的 Chrome / Edge 浏览器扩展，
 
 > 支持 **Microsoft Edge**、**Google Chrome** 及其他 Chromium 内核桌面浏览器。
 
-1. **下载扩展包**：点击本仓库右侧的 **[Releases](../../releases)** 下载最新版本的 `SlideSaver-v1.3.2.zip` 并解压到常用文件夹（注意：解压后的文件夹不要删除或移动）。
-   - *也可以直接点击页面上方 `Code` → `Download ZIP` 下载源码解压。*
+1. **下载扩展包**：推荐直接前往 **[SlideSaver 官网（slidesaver.pages.dev）](https://slidesaver.pages.dev/)** 一键下载最新版 `SlideSaver-v1.3.2.zip`（内含 45 秒中文配音视频教程与图文引导），并解压到常用文件夹（注意：解压后的文件夹不要删除或移动）。
+   - *也可以点击本仓库右侧的 [Releases](../../releases) 或上方 `Code` → `Download ZIP` 下载。*
 2. **打开扩展管理页**：
    - Edge 地址栏输入：`edge://extensions/`
    - Chrome 地址栏输入：`chrome://extensions/`
