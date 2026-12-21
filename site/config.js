@@ -8,18 +8,18 @@ window.SLIDESAVER_SITE_CONFIG = {
   // 基本信息
   productName: 'SlideSaver',
   tagline: '你的智慧教学期末复习全能助手',
-  version: 'v1.3.2',
-  updatedAt: '2026-12-17',
+  version: 'v1.4.0',
+  updatedAt: '2026-12-21',
   supportedPlatforms: '集美大学智慧教学平台（kt.jmu.edu.cn） · 课堂派（*.ketangpai.com）',
 
   // 下载与商店链接
   downloads: {
     // 离线 ZIP 下载地址：
     // 1) 部署前运行 scripts/pack-extension.ps1 生成 ZIP 后，可放到 GitHub Releases 或 site/downloads/ 目录
-    // 2) 推荐填 GitHub Releases 直链，例如：'https://github.com/你的用户名/SlideSaver/releases/latest/download/SlideSaver-v1.3.2.zip'
-    zipUrl: './downloads/SlideSaver-v1.3.2.zip',
-    zipFileName: 'SlideSaver-v1.3.2.zip',
-    zipSizeHint: '约 262 KB · 含完整离线扩展包',
+    // 2) 推荐填 GitHub Releases 直链，例如：'https://github.com/你的用户名/SlideSaver/releases/latest/download/SlideSaver-v1.4.0.zip'
+    zipUrl: './downloads/SlideSaver-v1.4.0.zip',
+    zipFileName: 'SlideSaver-v1.4.0.zip',
+    zipSizeHint: '约 294 KB · 含完整离线扩展包',
 
     // Microsoft Edge 扩展商店链接（留空则自动隐藏；过审后填入链接即可自动亮出“Edge 商店一键安装”主入口！）
     edgeStoreUrl: '',

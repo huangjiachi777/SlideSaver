@@ -4,7 +4,7 @@
     "description": "Extension name"
   },
   "extensionDescription": {
-    "message": "支持集美大学智慧教学平台（kt.jmu.edu.cn）与课堂派的互动课件导出（含 A4 笔记讲义版）、已交卷测试与互动答题导出（Markdown / 原生 Word / 直出 PDF），以及全站极简 DDL 悬浮提醒与日历导出。",
+    "message": "支持集美大学智慧教学平台（kt.jmu.edu.cn）与课堂派的互动课件导出（含 A4 笔记讲义版）、课程资料区批量与文件夹递归下载、已交卷测试与互动答题导出（Markdown / 原生 Word / 直出 PDF），以及全站极简 DDL 悬浮提醒与日历导出。",
     "description": "Extension description"
   },
   "actionTitle": {

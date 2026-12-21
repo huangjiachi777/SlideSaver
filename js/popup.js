@@ -23,7 +23,11 @@
   var examFormatEl = document.getElementById('exam-format-select');
   var examExportBtn = document.getElementById('exam-export-btn');
 
+  var resourcePanel = document.getElementById('resource-panel');
+  var resourceOpenBtn = document.getElementById('resource-open-btn');
+
   var ddlPanel = document.getElementById('ddl-panel');
+  var ddlResourceBtn = document.getElementById('ddl-resource-btn');
   var ddlListEl = document.getElementById('ddl-list');
   var ddlMoreEl = document.getElementById('ddl-more-note');
   var ddlSyncBtn = document.getElementById('ddl-sync-btn');
@@ -44,6 +48,7 @@
   function showOnlyPanel(which) {
     pptPanel.style.display = which === 'ppt' ? 'block' : 'none';
     examPanel.style.display = which === 'exam' ? 'block' : 'none';
+    if (resourcePanel) resourcePanel.style.display = which === 'resource' ? 'block' : 'none';
     ddlPanel.style.display = which === 'ddl' ? 'block' : 'none';
     if (which !== 'idle') {
       offlineDdlStrip.style.display = 'none';
@@ -159,9 +164,32 @@
     updateExamButtonText();
   }
 
-  function renderDdlStatus(ddl) {
+  function renderResourceStatus(resource) {
+    showOnlyPanel('resource');
+    badgeEl.textContent = resource.mode === 'resource' ? '课程资料详情页' : '课程资料区就绪';
+    badgeEl.className = 'status-badge ready';
+    titleEl.textContent = resource.courseName || '课程资料下载';
+    hintEl.textContent =
+      resource.itemCount > 0
+        ? '已提取 ' + resource.readyCount + ' 个可下载文件' + (resource.folderCount > 0 ? ' · ' + resource.folderCount + ' 个文件夹' : '') + '，点下方按钮展开面板下载。'
+        : '支持一键提取资料区文件、进入子文件夹浏览、递归批量下载及在线预览直链保存。';
+  }
+
+  function renderDdlStatus(ddl, resource) {
     showOnlyPanel('ddl');
     titleEl.textContent = '';
+
+    if (ddlResourceBtn) {
+      if (resource && resource.available) {
+        ddlResourceBtn.style.display = 'block';
+        ddlResourceBtn.textContent =
+          resource.readyCount > 0
+            ? '打开本课资料下载面板（已提取 ' + resource.readyCount + ' 个）'
+            : '打开本课资料下载面板';
+      } else {
+        ddlResourceBtn.style.display = 'none';
+      }
+    }
 
     var withDdl = ddl.withDeadlineCount || 0;
     var noDdl = ddl.noDeadlineCount || 0;
@@ -286,8 +314,13 @@
       return;
     }
 
+    if (status.pageType === 'resource' && status.resource && status.resource.available) {
+      renderResourceStatus(status.resource);
+      return;
+    }
+
     if (status.pageType === 'ddl' && status.ddl) {
-      renderDdlStatus(status.ddl);
+      renderDdlStatus(status.ddl, status.resource);
       return;
     }
 
@@ -412,6 +445,21 @@
       }
     );
   });
+
+  function triggerOpenResourcePanel() {
+    if (activeTabId === null) return;
+    chrome.tabs.sendMessage(activeTabId, { action: 'OPEN_RESOURCE_PANEL' }, function () {
+      void chrome.runtime.lastError;
+      window.close();
+    });
+  }
+
+  if (resourceOpenBtn) {
+    resourceOpenBtn.addEventListener('click', triggerOpenResourcePanel);
+  }
+  if (ddlResourceBtn) {
+    ddlResourceBtn.addEventListener('click', triggerOpenResourcePanel);
+  }
 
   if (ddlSyncBtn) {
     ddlSyncBtn.addEventListener('click', function () {

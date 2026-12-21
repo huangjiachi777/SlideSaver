@@ -128,6 +128,9 @@
     applyExportedBadge('jmu-ppt-exported-badge', getCurrentPptHistoryKey());
     applyExportedBadge('jmu-exam-exported-badge', getCurrentExamHistoryKey());
     applyExportedBadge('jmu-interact-exported-badge', getCurrentInteractHistoryKey());
+    if (ResourceUI && typeof ResourceUI.refreshBadges === 'function') {
+      ResourceUI.refreshBadges();
+    }
   }
 
   var state = {
@@ -379,6 +382,7 @@
       quality: state.quality,
       examReady: Boolean(examState && examState.paper && examState.paper.questions.length > 0),
       interactReady: Boolean(interactState && interactState.paper && interactState.paper.questions.length > 0),
+      resourceAvailable: Boolean(ResourceUI && ResourceUI.isAvailable && ResourceUI.isAvailable()),
       ddlPendingCount: ddlBuckets ? ddlBuckets.withDeadline.length : 0,
       hasError: Boolean(state.lastError || (examState && examState.lastError) || (interactState && interactState.lastError))
     };
@@ -1516,6 +1520,7 @@
 
   // ==================== Global Minimal DDL Floating Pill & Popover ====================
   var TodoRadar = globalThis.SlideSaverTodo;
+  var ResourceUI = globalThis.SlideSaverResourceUI;
   var DDL_WIDGET_ID = 'jmu-ddl-widget';
   var STORAGE_CATALOG_KEY = 'slidesaver_course_catalog';
   var STORAGE_IGNORED_KEY = 'slidesaver_todo_ignored';
@@ -2755,6 +2760,9 @@
         } else if (!shouldShowDdlWidget() && document.getElementById(DDL_WIDGET_ID)) {
           removeDdlWidget();
         }
+        if (ResourceUI && typeof ResourceUI.onDomMutation === 'function') {
+          ResourceUI.onDomMutation();
+        }
       }, 280);
     });
     if (document.documentElement) {
@@ -2828,6 +2836,9 @@
 
     ddlState.isOpen = false;
     renderDdlWidget();
+    if (ResourceUI && typeof ResourceUI.onRouteChange === 'function') {
+      ResourceUI.onRouteChange();
+    }
   }
 
   // Listen to MAIN world page-hook messages
@@ -2881,6 +2892,8 @@
       }
     } else if (msg.type === 'DDL_SYNC_RESULT') {
       applyDdlSyncResult(msg);
+    } else if (ResourceUI && typeof ResourceUI.handleHookMessage === 'function') {
+      ResourceUI.handleHookMessage(msg);
     }
   });
 
@@ -2917,6 +2930,8 @@
       var interactStats = activeInteractPaper && Exam ? Exam.getPaperStats(activeInteractPaper) : null;
       var ddlAvailable = Boolean(TodoRadar && shouldShowDdlWidget());
       var ddlBuckets = TodoRadar ? TodoRadar.buildDdlBuckets(ddlState.items) : null;
+      var resourceStatus = ResourceUI && ResourceUI.getStatus ? ResourceUI.getStatus() : null;
+      var resourceAvailable = Boolean(resourceStatus && resourceStatus.available);
 
       var pageType =
         state.slides.length > 0
@@ -2925,7 +2940,9 @@
             ? 'exam'
             : (activeInteractPaper && activeInteractPaper.questions.length > 0
               ? 'interact'
-              : (ddlAvailable ? 'ddl' : 'none')));
+              : (resourceAvailable && resourceStatus.mode === 'resource'
+                ? 'resource'
+                : (ddlAvailable ? 'ddl' : (resourceAvailable ? 'resource' : 'none')))));
 
       var pptRec = exportHistoryCache[getCurrentPptHistoryKey()] || null;
       var examRec = exportHistoryCache[getCurrentExamHistoryKey()] || null;
@@ -3001,6 +3018,7 @@
               topNoDdlItems: ddlBuckets.noDeadline.slice(0, 3).map(mapDdlSummaryItem)
             }
           : null,
+        resource: resourceStatus,
         diagnostics: buildDiagnostics()
       });
       return false;
@@ -3091,6 +3109,16 @@
       return false;
     }
 
+    if (message.action === 'OPEN_RESOURCE_PANEL') {
+      if (ResourceUI && typeof ResourceUI.openPanel === 'function') {
+        var opened = ResourceUI.openPanel();
+        sendResponse({ ok: Boolean(opened) });
+      } else {
+        sendResponse({ ok: false });
+      }
+      return false;
+    }
+
     if (message.action === 'NAVIGATE_HASH') {
       if (typeof message.hash === 'string' && /^#\/[a-zA-Z0-9_/?=&%.-]+$/.test(message.hash)) {
         window.location.hash = message.hash;
@@ -3110,6 +3138,24 @@
   loadSavedExamPrefs();
   loadExportHistory();
   loadDdlStorage();
+  if (ResourceUI && typeof ResourceUI.init === 'function') {
+    ResourceUI.init({
+      showToast: showToast,
+      recordExportHistory: recordExportHistory,
+      getExportHistoryRec: function (key) {
+        return key ? exportHistoryCache[key] || null : null;
+      },
+      formatHistoryTime: formatHistoryTime,
+      shouldShowDdlWidget: shouldShowDdlWidget,
+      closeDdlPopover: function () {
+        if (ddlState.isOpen) {
+          ddlState.isOpen = false;
+          renderDdlWidget();
+        }
+      },
+      readCourseNameFromDom: readCourseNameFromDom
+    });
+  }
   startUiObserver();
   if (isTestDetailRoute()) {
     scheduleExamDomFallback();

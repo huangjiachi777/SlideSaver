@@ -14,13 +14,14 @@
     { type: 'TODO_LIST_CAPTURED', regex: /Futurev2\/Todo\/getTodoList/i },
     { type: 'HOME_DATA_CAPTURED', regex: /CourseListenerApi\/home/i },
     { type: 'COURSE_CONTENT_CAPTURED', regex: /FutureV2\/CourseMeans\/getCourseContent/i },
+    { type: 'COURSEWARE_QUERY_CAPTURED', regex: /FutureV2\/Courseware\/query/i },
     {
       type: 'COURSES_CAPTURED',
       regex: /(Syllabus\/CourseCatalog\/listMyCoursesTree|CourseApi\/semesterCourseList|CourseApi\/semesterList|Futurev2\/HomeDashboard\/getTodayDashboard)/i
     },
     { type: 'SEMESTER_PREF_CAPTURED', regex: /CourseApi\/getCockpitSemesterPref/i }
   ];
-  var TRACK_API_REGEX = /(PrestudyTaskApi|TestpaperApi|InteractApi|Todo|CourseMeans|CourseListenerApi|CourseApi|HomeDashboard|CourseCatalog)\//i;
+  var TRACK_API_REGEX = /(PrestudyTaskApi|TestpaperApi|InteractApi|Todo|CourseMeans|Courseware|CourseListenerApi|CourseApi|HomeDashboard|CourseCatalog|UserApi|MessageApi)\//i;
 
   var caches = Object.create(null);
   var seenEndpoints = [];
@@ -67,17 +68,75 @@
     }
   }
 
+  function getCanonicalApiOriginForPage() {
+    var pageHost = (window.location.hostname || '').toLowerCase();
+    if (pageHost === 'kt.jmu.edu.cn') return 'https://ktopenapi.jmu.edu.cn';
+    if (pageHost === 'ketangpai.com' || pageHost.endsWith('.ketangpai.com')) {
+      return 'https://openapiv5.ketangpai.com';
+    }
+    return '';
+  }
+
+  function isExpectedApiOriginForPage(origin) {
+    if (typeof origin !== 'string' || !origin) return false;
+    try {
+      var u = new URL(origin);
+      if (u.protocol !== 'https:' && u.protocol !== window.location.protocol) return false;
+      var apiHost = u.hostname.toLowerCase();
+      var pageHost = (window.location.hostname || '').toLowerCase();
+      if (pageHost === 'kt.jmu.edu.cn') {
+        return apiHost === 'ktopenapi.jmu.edu.cn' || apiHost === 'kt.jmu.edu.cn';
+      }
+      if (pageHost === 'ketangpai.com' || pageHost.endsWith('.ketangpai.com')) {
+        return apiHost === 'ketangpai.com' || apiHost.endsWith('.ketangpai.com');
+      }
+      return false;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function getOriginContext(origin, createIfMissing) {
+    if (!sessionApi.byOrigin) sessionApi.byOrigin = Object.create(null);
+    if (!origin) return null;
+    if (!sessionApi.byOrigin[origin] && createIfMissing) {
+      sessionApi.byOrigin[origin] = {
+        headers: Object.create(null),
+        withCredentials: false,
+        contentType: 'application/json;charset=UTF-8'
+      };
+    }
+    return sessionApi.byOrigin[origin] || null;
+  }
+
+  function hasAuthHeader(headersMap) {
+    if (!headersMap || typeof headersMap !== 'object') return false;
+    var ks = Object.keys(headersMap);
+    for (var i = 0; i < ks.length; i++) {
+      var lower = ks[i].toLowerCase();
+      if ((lower === 'token' || lower === 'authorization') && headersMap[ks[i]]) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   function recordSessionOriginAndHeaders(rawUrl, headersObj, withCreds) {
     if (!isTrustedPlatformApiUrl(rawUrl) || !TRACK_API_REGEX.test(rawUrl)) return;
+    var origin = '';
     try {
       var u = new URL(rawUrl, window.location.href);
-      sessionApi.origin = u.origin;
+      origin = u.origin;
     } catch (e) {
       return;
     }
+    if (!isExpectedApiOriginForPage(origin)) return;
+
+    var ctx = getOriginContext(origin, true);
     if (typeof withCreds === 'boolean') {
-      sessionApi.withCredentials = withCreds;
+      ctx.withCredentials = withCreds;
     }
+    var capturedAuth = false;
     if (headersObj && typeof headersObj === 'object') {
       var keys = Object.keys(headersObj);
       for (var i = 0; i < keys.length; i++) {
@@ -87,11 +146,21 @@
         var lower = String(name).toLowerCase();
         if (FORBIDDEN_REPLAY_HEADERS[lower]) continue;
         if (lower === 'content-type') {
-          sessionApi.contentType = String(val);
+          ctx.contentType = String(val);
         } else {
-          sessionApi.headers[name] = String(val);
+          ctx.headers[name] = String(val);
+          if (lower === 'token' || lower === 'authorization') capturedAuth = true;
         }
       }
+    }
+
+    // Only promote an origin to active API if it carried real auth OR is the platform's canonical API origin
+    var canonicalOrigin = getCanonicalApiOriginForPage();
+    if (capturedAuth || (origin === canonicalOrigin && (!sessionApi.origin || !hasAuthHeader(sessionApi.headers)))) {
+      sessionApi.origin = origin;
+      sessionApi.headers = ctx.headers;
+      sessionApi.withCredentials = ctx.withCredentials;
+      sessionApi.contentType = ctx.contentType;
     }
   }
 
@@ -442,19 +511,65 @@
     }
   }
 
+  function readFallbackToken() {
+    try {
+      var raw = window.localStorage ? window.localStorage.getItem('userInfo') : '';
+      if (raw) {
+        var info = JSON.parse(raw);
+        if (info && typeof info.token === 'string' && info.token.trim()) {
+          return info.token.trim();
+        }
+      }
+    } catch (e) {
+      // safe ignore
+    }
+    try {
+      var m = (document.cookie || '').match(/(?:^|;\s*)token=([^;]+)/);
+      if (m && m[1]) {
+        return decodeURIComponent(m[1]).trim();
+      }
+    } catch (e) {
+      // safe ignore
+    }
+    return '';
+  }
+
+  function ensureSessionApiContext() {
+    var canonicalOrigin = getCanonicalApiOriginForPage();
+    if (!sessionApi.origin || !isExpectedApiOriginForPage(sessionApi.origin)) {
+      sessionApi.origin = canonicalOrigin;
+    }
+    if (!sessionApi.origin) return false;
+
+    var ctx = getOriginContext(sessionApi.origin, true);
+    // Fallback token from page storage/cookie is strictly bound to the platform's exact canonical API origin
+    if (!hasAuthHeader(ctx.headers) && canonicalOrigin && sessionApi.origin === canonicalOrigin) {
+      var fbToken = readFallbackToken();
+      if (fbToken) {
+        ctx.headers['token'] = fbToken;
+      }
+    }
+    sessionApi.headers = ctx.headers;
+    sessionApi.withCredentials = ctx.withCredentials;
+    sessionApi.contentType = ctx.contentType;
+    return true;
+  }
+
   function postPlatformApi(apiPath, bodyObj) {
     return new Promise(function (resolve) {
-      if (!sessionApi.origin) {
+      if (!ensureSessionApiContext()) {
         resolve({ ok: false, error: 'NO_SESSION' });
         return;
       }
-      var fullUrl = sessionApi.origin + apiPath;
-      if (!isTrustedPlatformApiUrl(fullUrl)) {
+      var targetOrigin = sessionApi.origin;
+      var ctx = getOriginContext(targetOrigin, false);
+      var fullUrl = targetOrigin + apiPath;
+      if (!ctx || !isTrustedPlatformApiUrl(fullUrl) || !isExpectedApiOriginForPage(targetOrigin)) {
         resolve({ ok: false, error: 'UNTRUSTED_ORIGIN' });
         return;
       }
 
-      var isForm = /application\/x-www-form-urlencoded/i.test(sessionApi.contentType || '');
+      var isForm = /application\/x-www-form-urlencoded/i.test(ctx.contentType || '');
       var payloadStr = '';
       if (isForm) {
         var params = new URLSearchParams();
@@ -470,9 +585,9 @@
       }
 
       var headers = Object.create(null);
-      var hKeys = Object.keys(sessionApi.headers);
+      var hKeys = Object.keys(ctx.headers);
       for (var i = 0; i < hKeys.length; i++) {
-        headers[hKeys[i]] = sessionApi.headers[hKeys[i]];
+        headers[hKeys[i]] = ctx.headers[hKeys[i]];
       }
       headers['Content-Type'] = isForm ? 'application/x-www-form-urlencoded;charset=UTF-8' : 'application/json;charset=UTF-8';
       if (!headers['Accept'] && !headers['accept']) {
@@ -485,7 +600,8 @@
         origFetch(fullUrl, {
           method: 'POST',
           headers: headers,
-          credentials: sessionApi.withCredentials ? 'include' : 'omit',
+          credentials: ctx.withCredentials ? 'include' : 'omit',
+          redirect: 'error',
           body: payloadStr,
           signal: controller ? controller.signal : undefined
         })
@@ -865,6 +981,205 @@
     }
   }
 
+  // ==================== User-Triggered Read-Only Resource Fetching ====================
+  function normalizeResourceContentTypes(rawTypes, dirid) {
+    var list = [];
+    var seen = Object.create(null);
+    function addType(v) {
+      var s = String(v || '').trim();
+      if (!s || seen[s]) return;
+      seen[s] = true;
+      list.push(s);
+    }
+    if (Array.isArray(rawTypes)) {
+      for (var i = 0; i < rawTypes.length; i++) addType(rawTypes[i]);
+    } else if (typeof rawTypes === 'string' && rawTypes.trim()) {
+      var parts = rawTypes.split(',');
+      for (var p = 0; p < parts.length; p++) addType(parts[p]);
+    }
+    if (!list.length || (dirid && String(dirid) !== '0')) {
+      addType('2');
+      addType('8');
+    }
+    return list;
+  }
+
+  async function runResourceListFetch(req) {
+    var requestId = req && req.requestId ? String(req.requestId) : '';
+    var courseId = req && req.courseId ? String(req.courseId).trim() : '';
+    if (!courseId) {
+      postSyncMessage('RESOURCE_LIST_RESULT', {
+        requestId: requestId,
+        ok: false,
+        items: [],
+        error: '未识别到课程编号（courseid）'
+      });
+      return;
+    }
+
+    ensureSessionApiContext();
+    if (!sessionApi.origin) {
+      postSyncMessage('RESOURCE_LIST_RESULT', {
+        requestId: requestId,
+        ok: false,
+        items: [],
+        error: '尚未获取到登录会话，请先刷新一次网页后再试'
+      });
+      return;
+    }
+
+    var dirid = req && req.dirid ? req.dirid : 0;
+    var courserole = Number((req && req.courserole) || 0);
+    var contentTypes = normalizeResourceContentTypes(req && req.contentTypes, dirid);
+    var allItems = [];
+    var page = 1;
+    var pageTotal = 1;
+    var maxPages = 50;
+
+    try {
+      do {
+        var res = await postPlatformApi('/FutureV2/CourseMeans/getCourseContent', {
+          courseid: courseId,
+          contenttype: contentTypes,
+          dirid: dirid || 0,
+          lessonlink: [],
+          sort: [],
+          page: page,
+          limit: 50,
+          desc: 3,
+          courserole: courserole,
+          vtr_type: '',
+          reqtimestamp: Date.now()
+        });
+
+        if (!res.ok || !res.json) {
+          postSyncMessage('RESOURCE_LIST_RESULT', {
+            requestId: requestId,
+            ok: false,
+            items: allItems,
+            error: res.status === 401 ? '登录会话已失效，请重新登录后再试' : '拉取课程资料列表失败'
+          });
+          return;
+        }
+
+        if (res.json.status !== 1) {
+          postSyncMessage('RESOURCE_LIST_RESULT', {
+            requestId: requestId,
+            ok: false,
+            items: allItems,
+            error: res.json.message || '接口返回异常，请确认已登录当前课程'
+          });
+          return;
+        }
+
+        var d = res.json.data || {};
+        pageTotal = Math.max(1, Number(d.pageTotal || 1) || 1);
+        var list = Array.isArray(d.list) ? d.list : (Array.isArray(d) ? d : []);
+        for (var i = 0; i < list.length; i++) {
+          allItems.push(list[i]);
+        }
+
+        postSyncMessage('RESOURCE_LIST_PROGRESS', {
+          requestId: requestId,
+          page: page,
+          pageTotal: pageTotal,
+          count: allItems.length
+        });
+
+        page++;
+        if (list.length === 0) break;
+      } while (page <= pageTotal && page <= maxPages);
+
+      var truncated = pageTotal > maxPages;
+      postSyncMessage('RESOURCE_LIST_RESULT', {
+        requestId: requestId,
+        ok: true,
+        items: allItems,
+        pageTotal: pageTotal,
+        fetchedPages: Math.min(page - 1, pageTotal),
+        truncated: truncated,
+        error: ''
+      });
+    } catch (e) {
+      postSyncMessage('RESOURCE_LIST_RESULT', {
+        requestId: requestId,
+        ok: false,
+        items: [],
+        error: '拉取课程资料时发生网络异常，请刷新页面后重试'
+      });
+    }
+  }
+
+  async function runResourceDetailFetch(req) {
+    var requestId = req && req.requestId ? String(req.requestId) : '';
+    var courseId = req && req.courseId ? String(req.courseId).trim() : '';
+    var resourceId = req && req.resourceId ? String(req.resourceId).trim() : '';
+    if (!courseId || !resourceId) {
+      postSyncMessage('RESOURCE_DETAIL_RESULT', {
+        requestId: requestId,
+        ok: false,
+        item: null,
+        error: '缺少课程编号或资料编号'
+      });
+      return;
+    }
+
+    ensureSessionApiContext();
+    if (!sessionApi.origin) {
+      postSyncMessage('RESOURCE_DETAIL_RESULT', {
+        requestId: requestId,
+        ok: false,
+        item: null,
+        error: '尚未获取到登录会话，请先刷新一次网页后再试'
+      });
+      return;
+    }
+
+    try {
+      var res = await postPlatformApi('/FutureV2/Courseware/query', {
+        courseid: courseId,
+        id: resourceId,
+        type: String((req && req.type) || '2'),
+        courserole: Number((req && req.courserole) || 0),
+        reqtimestamp: Date.now()
+      });
+
+      if (!res.ok || !res.json) {
+        postSyncMessage('RESOURCE_DETAIL_RESULT', {
+          requestId: requestId,
+          ok: false,
+          item: null,
+          error: res.status === 401 ? '登录会话已失效，请重新登录后再试' : '拉取资料详情失败'
+        });
+        return;
+      }
+
+      if (res.json.status !== 1) {
+        postSyncMessage('RESOURCE_DETAIL_RESULT', {
+          requestId: requestId,
+          ok: false,
+          item: null,
+          error: res.json.message || '资料详情接口返回异常'
+        });
+        return;
+      }
+
+      postSyncMessage('RESOURCE_DETAIL_RESULT', {
+        requestId: requestId,
+        ok: true,
+        item: res.json.data || null,
+        error: ''
+      });
+    } catch (e) {
+      postSyncMessage('RESOURCE_DETAIL_RESULT', {
+        requestId: requestId,
+        ok: false,
+        item: null,
+        error: '拉取资料详情时发生网络异常'
+      });
+    }
+  }
+
   // 3. Respond to cache replay & user-triggered sync requests from isolated content script
   window.addEventListener('message', function (event) {
     if (event.source !== window || event.origin !== window.location.origin) return;
@@ -894,6 +1209,10 @@
       }
     } else if (msg.type === 'REQUEST_DDL_SYNC') {
       runControlledDdlSync(msg);
+    } else if (msg.type === 'REQUEST_COURSE_RESOURCES') {
+      runResourceListFetch(msg);
+    } else if (msg.type === 'REQUEST_RESOURCE_DETAIL') {
+      runResourceDetailFetch(msg);
     }
   });
 })();

@@ -6,10 +6,10 @@
 
 **你的智慧教学期末复习全能助手**
 
-互动课件一键存 PDF（含 A4 笔记讲义版） · 已交卷测试 & 互动答题三模式导出 · 全站极简 DDL 提醒
+互动课件一键存 PDF（含 A4 笔记讲义版） · 课程资料区批量/文件夹递归下载 · 已交卷测试 & 互动答题三模式导出 · 全站极简 DDL 提醒
 
 [![Website](https://img.shields.io/badge/%E5%AE%98%E7%BD%91-slidesaver.pages.dev-2563EB?style=flat-square&logo=cloudflarepages&logoColor=white)](https://slidesaver.pages.dev/)
-![Version](https://img.shields.io/badge/version-v1.3.2-2563EB?style=flat-square)
+![Version](https://img.shields.io/badge/version-v1.4.0-2563EB?style=flat-square)
 ![Browser](https://img.shields.io/badge/Chrome%20%7C%20Edge-Manifest%20V3-0EA5E9?style=flat-square)
 ![Privacy](https://img.shields.io/badge/100%25-%E6%9C%AC%E5%9C%B0%E5%A4%84%E7%90%86-10B981?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-6366F1?style=flat-square)
@@ -63,13 +63,20 @@ SlideSaver 是一款轻量、免费、开源的 Chrome / Edge 浏览器扩展，
 - 支持点击右上角 **「同步 / 一键同步」** 按钮（仅在手动点击时复用当前会话发只读查询），几秒校准全部在修课程的最新 DDL，同时静默原地补全待办页缺失的**空白测试标题**；
 - 支持一键忽略「无需提交」任务，并支持**导出 `.ics` 日历文件**（自带提前 24 小时与 2 小时提醒，可直接导入手机/电脑日历）。
 
+### 4. 课程资料区浏览与批量下载（支持文件夹递归）
+进入课程详情页或资料详情页后，右下角 `DDL` 胶囊上方会出现一枚同风格轻量化 **`资料下载`** 按钮（也可在浏览器右上角扩展弹窗中一键打开），展开蓝白毛玻璃下载面板即可：
+
+- **一键拉取当前课程资料**：支持按文件名/后缀搜索、多选/全选、复制预览链接、新标签打开预览、单个下载与顺序批量下载；
+- **文件夹浏览与递归下载**：支持双击进入子文件夹浏览、面包屑一键返回上级，也支持对任意文件夹一键递归下载内部全部文件（含多层子目录）；
+- **双平台原生适配**：原生兼容集美大学智慧教学平台（`kt.jmu.edu.cn` / `ktopenapi.jmu.edu.cn` / `ktoss.jmu.edu.cn`）与公版课堂派（`*.ketangpai.com`），支持仅在线预览文档直链提取、转码视频 `.mp4` 扩展名自动修正，并与现有 **`✓ 已导出`** 历史标记无缝打通。
+
 ---
 
 ## 30 秒安装上手
 
 > 支持 **Microsoft Edge**、**Google Chrome** 及其他 Chromium 内核桌面浏览器。
 
-1. **下载扩展包**：推荐直接前往 **[SlideSaver 官网（slidesaver.pages.dev）](https://slidesaver.pages.dev/)** 一键下载最新版 `SlideSaver-v1.3.2.zip`（内含 45 秒中文配音视频教程与图文引导），并解压到常用文件夹（注意：解压后的文件夹不要删除或移动）。
+1. **下载扩展包**：推荐直接前往 **[SlideSaver 官网（slidesaver.pages.dev）](https://slidesaver.pages.dev/)** 一键下载最新版 `SlideSaver-v1.4.0.zip`（内含 45 秒中文配音视频教程与图文引导），并解压到常用文件夹（注意：解压后的文件夹不要删除或移动）。
    - *也可以点击本仓库右侧的 [Releases](../../releases) 或上方 `Code` → `Download ZIP` 下载。*
 2. **打开扩展管理页**：
    - Edge 地址栏输入：`edge://extensions/`
@@ -140,5 +147,5 @@ SlideSaver **永久免费开源**。如果这个小工具陪你顺利熬过了�
 
 ## 致谢与许可证
 
-- 本项目最初受 [daytime001/PPT-Saver](https://github.com/daytime001/PPT-Saver)（源自 [JamesHoi/ktp-ppt-plugin](https://github.com/JamesHoi/ktp-ppt-plugin)）启发并扩展重构，保留对应的 MIT 版权致谢声明，详见 [LICENSE](./LICENSE)。
+- 本项目最初受 [daytime001/PPT-Saver](https://github.com/daytime001/PPT-Saver)（源自 [JamesHoi/ktp-ppt-plugin](https://github.com/JamesHoi/ktp-ppt-plugin)）启发并扩展重构，课程资料区浏览与直链提取功能参考自 [Ignorant12321/ketangpai-FileDownload](https://github.com/Ignorant12321/ketangpai-FileDownload)，保留对应的 MIT 版权致谢声明，详见 [LICENSE](./LICENSE)。
 - PDF 合成使用 [jsPDF](https://github.com/parallax/jsPDF) `4.2.1`（MIT 许可证见 [js/LICENSE.jspdf](./js/LICENSE.jspdf)）。

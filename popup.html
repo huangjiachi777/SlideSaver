@@ -275,7 +275,7 @@
   <div class="card">
     <span id="status-badge" class="status-badge idle">检测中...</span>
     <p id="item-title" class="title-text"></p>
-    <p id="status-hint" class="hint-text">支持智慧教学平台（kt.jmu.edu.cn）与课堂派的互动课件 PPT、已交卷测试、互动答题导出与 DDL 提醒。</p>
+    <p id="status-hint" class="hint-text">支持智慧教学平台（kt.jmu.edu.cn）与课堂派的互动课件 PPT、课程资料批量下载、已交卷测试、互动答题导出与 DDL 提醒。</p>
 
     <!-- PPT Controls -->
     <div id="ppt-panel">
@@ -312,8 +312,14 @@
       <button id="exam-export-btn" class="btn btn-primary">导出文档</button>
     </div>
 
+    <!-- Course Resource Detail Controls -->
+    <div id="resource-panel" style="display:none;">
+      <button id="resource-open-btn" class="btn btn-primary">打开课程资料下载面板</button>
+    </div>
+
     <!-- DDL Overview Controls (shown on platform home/course/todo tabs) -->
     <div id="ddl-panel" style="display:none;">
+      <button id="ddl-resource-btn" class="btn btn-primary" style="display:none; margin-top:8px; margin-bottom:2px;">打开本课资料下载面板</button>
       <div id="ddl-list" class="ddl-list"></div>
       <div id="ddl-more-note" class="ddl-more-note" style="display:none;"></div>
       <div class="btn-row">

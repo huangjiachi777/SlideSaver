@@ -26,7 +26,7 @@
     <div class="container container-narrow">
       <article class="privacy-article">
         <h1 id="disclaimer">SlideSaver 免责声明、版权归属与隐私说明</h1>
-        <p class="legal-meta">生效与更新日期：2026-12-17 · 适用范围：SlideSaver 浏览器扩展、官网及全部开源分发文件</p>
+        <p class="legal-meta">生效与更新日期：2026-12-21 · 适用范围：SlideSaver 浏览器扩展、官网及全部开源分发文件</p>
 
         <div class="pledge-callout">
           <strong>重要前置提示（下载或使用即视为同意）</strong>
@@ -78,7 +78,10 @@
         <h3>1. 页面数据读取与手动一键同步</h3>
         <ul>
           <li>
-            <strong>日常被动读取 + 手动受控只读同步</strong>：扩展仅在受支持的教学平台页面（<code>https://kt.jmu.edu.cn/*</code> 与 <code>https://*.ketangpai.com/*</code>）运行，日常保持被动读取页面自身响应；仅在你<strong>手动点击 DDL 面板或弹窗中的「同步 / 一键同步」按钮</strong>时，才会在当前页面内存中复用你本次已登录会话，向当前教学平台发起受控、低频（最多 3 并发）的只读查询，用于拉取在修课程列表与各科作业/测试/互动答题的真实截止时间和提交状态。扩展绝不自动后台定时爬取，也不保存或外传任何账号密码、Cookie 或 Token。
+            <strong>日常被动读取 + 手动受控只读查询</strong>：扩展仅在受支持的教学平台页面（<code>https://kt.jmu.edu.cn/*</code> 与 <code>https://*.ketangpai.com/*</code>）运行，日常保持被动读取页面自身响应；仅在你<strong>手动点击「同步 / 一键同步」或「资料下载 / 重新提取」按钮</strong>时，才会在当前页面内存中复用你本次已登录会话（如页面尚未捕获鉴权头，则仅在内存中临时读取当前页面的 <code>localStorage</code> <code>userInfo</code> 或会话 Cookie 中的 <code>token</code>），向当前平台固定官方接口（<code>ktopenapi.jmu.edu.cn</code> / <code>openapiv5.ketangpai.com</code>）发起受控、低频的只读查询，用于拉取课程待办、作业/测试状态或课程资料与文件夹结构。扩展绝不自动后台定时爬取，也不保存或外传任何账号密码、Cookie 或 Token。
+          </li>
+          <li>
+            <strong>课程资料区与资料详情页</strong>：手动点开下载面板后在本机解析资料与附件直链，支持文件夹浏览、单文件与顺序批量下载，所有文件均由浏览器直接保存至你的本机设备。
           </li>
           <li>
             <strong>互动课件播放页</strong>：读取幻灯片图片地址与课件标题，用于本地合成原比例 PDF 或 A4 笔记讲义版 PDF。
@@ -87,7 +90,7 @@
             <strong>已交卷测试详情页与互动答题只读回顾弹窗</strong>：仅在已提交/只读回顾界面读取题目、本人作答、得分与平台已开放的答案解析，用于本地导出 Markdown、原生 Word（<code>.docx</code>）或直接下载的 PDF；扩展不会绕过未开放标准答案的限制，也不会介入正在作答中的测试或互动答题。
           </li>
           <li>
-            <strong>后台图片请求与重试策略</strong>：后台图片请求仅限 HTTPS，默认不附带登录凭证（<code>credentials: "omit"</code>），并校验重定向目标仍在白名单域名内。仅当 <code>kt.jmu.edu.cn</code>、<code>ktoss.jmu.edu.cn</code> 或 <code>*.ketangpai.com</code> 返回 HTTP 401/403 时，才对同一地址附带会话重试一次；该重试绝不适用于阿里云与腾讯云通配图床域名。
+            <strong>后台资源请求与重试策略</strong>：后台图片、预览 HTML 解析与跨域文件下载回退请求仅限 HTTPS，默认不附带登录凭证（<code>credentials: "omit"</code>），并校验目标与重定向地址仍在白名单域名内；仅对同平台受授权预览源且禁止跨域自动重定向，或同平台 <code>kt.jmu.edu.cn</code>、<code>ktoss.jmu.edu.cn</code>、<code>*.ketangpai.com</code> 返回 HTTP 401/403 时才允许单次附带凭证重试，绝不适用于阿里云与腾讯云通配图床域名。预览解析与后台缓存均设严格体积上限（512 KB / 35 MB）。
           </li>
         </ul>
 
@@ -148,7 +151,7 @@
             </tr>
             <tr>
               <td><code>host_permissions</code></td>
-              <td>仅允许扩展后台向 <code>kt.jmu.edu.cn</code>、<code>ktoss.jmu.edu.cn</code>、<code>*.ketangpai.com</code>、<code>*.aliyuncs.com</code>、<code>*.myqcloud.com</code> 请求课件幻灯片与试题附图。</td>
+              <td>仅允许扩展后台向 <code>kt.jmu.edu.cn</code>、<code>ktoss.jmu.edu.cn</code>、<code>*.ketangpai.com</code>、<code>*.aliyuncs.com</code>、<code>*.myqcloud.com</code> 请求课件幻灯片、试题附图及课程资料预览/下载回退。</td>
             </tr>
           </tbody>
         </table>
