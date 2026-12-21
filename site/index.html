@@ -6,13 +6,13 @@
   <title>SlideSaver · 智慧教学期末复习全能助手（官网）</title>
   <meta
     name="description"
-    content="SlideSaver 是一款免费开源的浏览器扩展，专为集美大学智慧教学平台与课堂派打造：互动课件一键存 PDF 与 A4 笔记讲义、已交卷测试与互动答题三模式导出、全科 DDL 一键同步与日历导出。"
+    content="SlideSaver 是一款免费开源的浏览器扩展，专为集美大学智慧教学平台与课堂派打造：互动课件一键存 PDF 与 A4 笔记讲义、课程资料区多级文件夹批量下载、已交卷测试与互动答题三模式导出、全科 DDL 一键同步与日历导出。"
   />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="SlideSaver · 智慧教学期末复习全能助手" />
   <meta
     property="og:description"
-    content="互动课件一键存 A4 笔记讲义、测试与互动答题三模式导出、全科 DDL 一键同步与日历提醒。100% 本地处理，免费开源。"
+    content="互动课件存 A4 笔记讲义、课程资料多级文件夹批量下载、测试与互动答题三模式导出、全科 DDL 一键同步与日历提醒。100% 本地处理，免费开源。"
   />
   <meta property="og:image" content="https://slidesaver.pages.dev/assets/logo.png" />
   <link rel="icon" type="image/png" href="./assets/logo.png" />
@@ -48,17 +48,17 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <div class="hero-eyebrow">
-            <span class="eyebrow-dot"></span>
-            <span>免费开源 · 100% 本地运行 · Edge / Chrome</span>
+            <span class="eyebrow-tag">v1.4.0 新功能</span>
+            <span>新增课程资料批量下载 · 免费开源 · 100% 本地运行</span>
           </div>
 
           <h1>
-            课件一键存讲义，<br />
+            课件资料一键带走，<br />
             <span class="text-gradient">错题与 DDL 一次搞定</span>
           </h1>
 
           <p class="hero-subtitle">
-            集美大学智慧教学平台与课堂派专属助手。30 秒离线装好，帮你告别期末周截屏、抄错题与漏交作业。
+            集美大学智慧教学平台与课堂派专属助手。30 秒离线装好，互动课件、课程资料、错题整理与全科 DDL 提醒一站搞定。
           </p>
 
           <div class="hero-cta">
@@ -103,15 +103,63 @@
                 <span></span><span></span><span></span>
               </div>
               <div class="showcase-tabs" role="tablist" aria-label="功能效果切换">
-                <button type="button" class="sc-tab is-active" data-showcase="ddl" role="tab" aria-selected="true">DDL 同步</button>
+                <button type="button" class="sc-tab is-active" data-showcase="resource" role="tab" aria-selected="true">
+                  <span>资料下载</span>
+                  <span class="sc-new-badge">NEW</span>
+                </button>
+                <button type="button" class="sc-tab" data-showcase="ddl" role="tab" aria-selected="false">DDL 同步</button>
                 <button type="button" class="sc-tab" data-showcase="ppt" role="tab" aria-selected="false">课件讲义</button>
                 <button type="button" class="sc-tab" data-showcase="exam" role="tab" aria-selected="false">错题导出</button>
               </div>
             </div>
 
             <div class="showcase-stage">
+              <!-- Slide 0: Course Resource Download Focus (v1.4.0 NEW) -->
+              <div class="sc-pane is-active" data-showcase-pane="resource">
+                <div class="sc-res-card">
+                  <div class="mock-res-head">
+                    <strong>课程资料下载</strong>
+                    <div class="mock-ddl-tools">
+                      <span class="mock-mini-btn">重新提取</span>
+                      <span class="mock-mini-btn is-primary">批量下载 (2)</span>
+                    </div>
+                  </div>
+                  <div class="mock-res-bar">
+                    <span class="mock-res-crumb">全部资料 <i>/</i> 期末复习专题</span>
+                    <span class="mock-res-search">筛选资料...</span>
+                  </div>
+                  <div class="mock-res-list">
+                    <div class="mock-res-row">
+                      <span class="mock-res-icon is-folder">📁</span>
+                      <div class="u-info">
+                        <span class="u-name">往年真题与范文</span>
+                        <span class="u-sub">多级文件夹 · 含 8 份资料 · 点进钻取</span>
+                      </div>
+                      <span class="mock-res-tag is-folder">整夹下载</span>
+                    </div>
+                    <div class="mock-res-row">
+                      <span class="mock-res-icon is-pptx">PPT</span>
+                      <div class="u-info">
+                        <span class="u-name">第七章 期末重点串讲.pptx</span>
+                        <span class="u-sub">受限资料 · 4.2 MB · 自动补全后缀</span>
+                      </div>
+                      <span class="mock-res-tag is-amber">直连下载</span>
+                    </div>
+                    <div class="mock-res-row">
+                      <span class="mock-res-icon is-pdf">PDF</span>
+                      <div class="u-info">
+                        <span class="u-name">高频公式与考点汇总.pdf</span>
+                        <span class="u-sub">课程资料 · 1.8 MB</span>
+                      </div>
+                      <span class="mock-done">✓ 已导出</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="sc-caption">课程页右下角「资料下载」胶囊一键呼出 · 支持整夹递归批量保存</div>
+              </div>
+
               <!-- Slide 1: DDL Popover Focus -->
-              <div class="sc-pane is-active" data-showcase-pane="ddl">
+              <div class="sc-pane" data-showcase-pane="ddl">
                 <div class="sc-ddl-card">
                   <div class="mock-ddl-head">
                     <strong>DDL</strong>
@@ -212,8 +260,8 @@
       <div class="container">
         <div class="section-head">
           <span class="section-eyebrow">核心功能</span>
-          <h2>期末复习三件事，一键搞定</h2>
-          <p>纯本地浏览器运行，无后端服务器，不上传任何学习数据。</p>
+          <h2>期末复习四件事，一键搞定</h2>
+          <p>纯本地浏览器运行，无后端服务器，不上传任何学习数据，且不新增额外权限。</p>
         </div>
 
         <div class="feature-grid">
@@ -236,7 +284,33 @@
             </div>
           </article>
 
-          <!-- Bento 2 -->
+          <!-- Bento 2 (v1.4.0 NEW) -->
+          <article class="feature-card is-highlight">
+            <div class="bento-art art-sky" aria-hidden="true">
+              <div class="art-res-preview">
+                <div class="art-res-folder">📁 课程资料 / 多级目录</div>
+                <div class="art-res-files">
+                  <span class="art-file-chip is-ppt">PPTX</span>
+                  <span class="art-file-chip is-doc">DOCX</span>
+                  <span class="art-file-chip is-zip">ZIP</span>
+                </div>
+              </div>
+              <span class="art-float-badge is-sky">整夹批量</span>
+            </div>
+            <div class="feature-title-row">
+              <h3>课程资料批量下载</h3>
+              <span class="feature-new-pill">v1.4.0 新增</span>
+            </div>
+            <p class="feature-lead">一键扫描课程资料区与多级子文件夹，支持搜索筛选、勾选及整夹递归顺序下载，自动识别直连与受限附件。</p>
+            <div class="feature-chips">
+              <span>多级目录钻取</span>
+              <span>整夹递归下载</span>
+              <span>受限资料直连</span>
+              <span>已导出标记</span>
+            </div>
+          </article>
+
+          <!-- Bento 3 -->
           <article class="feature-card">
             <div class="bento-art art-indigo" aria-hidden="true">
               <div class="art-doc-stack">
@@ -255,7 +329,7 @@
             </div>
           </article>
 
-          <!-- Bento 3 -->
+          <!-- Bento 4 -->
           <article class="feature-card">
             <div class="bento-art art-teal" aria-hidden="true">
               <div class="art-ddl-preview">
@@ -297,9 +371,12 @@
             <p class="download-meta">
               <span data-bind="zipSizeHint">约 294 KB · 含完整离线扩展包</span>
               <span class="sep">·</span>
-              <span>更新日期：<span data-bind="updatedAt">2026-12-17</span></span>
+              <span>更新日期：<span data-bind="updatedAt">2026-12-21</span></span>
             </p>
             <div class="download-tips">
+              <p class="release-highlights">
+                ✨ <strong>v1.4.0 更新亮点</strong>：新增<strong>课程资料区下载</strong>功能——进入课程页后右下角自动出现「资料下载」胶囊（也可在插件弹窗中打开），支持多级文件夹钻取、关键词筛选、多选与整夹递归批量下载、已导出标记及受限资料直连；<strong>零新增浏览器权限</strong>。
+              </p>
               <p class="download-tip">
                 ⚠️ <strong>重要提示</strong>：下载后请先<strong>解压成文件夹</strong>放到固定位置（例如「文档」目录），安装后<strong>不要删除或移动该文件夹</strong>。
               </p>
@@ -408,13 +485,13 @@
               <h4 id="step4-title">加载解压文件夹并刷新生效</h4>
               <p id="step4-desc">
                 点击页面顶部的 <strong>「加载解压缩的扩展」</strong> 按钮，选中第 1 步解压出来的文件夹；回到教学平台页面按
-                <strong>F5 刷新</strong>，右下角出现 <code>● DDL</code> 即安装成功！
+                <strong>F5 刷新</strong>，右下角出现 <code>● DDL</code>（进入课程页还会显示 <code>资料下载</code>）即安装成功！
               </p>
               <div class="step-diagram" aria-hidden="true">
                 <div class="diag-btn-row">
                   <span class="diag-action-btn" id="diag-load-btn">加载解压缩的扩展</span>
                   <span class="diag-arrow-sm">→</span>
-                  <span class="diag-success-pill">● DDL 已生效</span>
+                  <span class="diag-success-pill">● DDL / 资料下载已生效</span>
                 </div>
               </div>
             </div>
@@ -456,44 +533,51 @@
 
         <div class="faq-list">
           <details class="faq-item" open>
-            <summary>1. 装好扩展后，打开教学平台页面没看到按钮或 DDL 怎么办？</summary>
+            <summary>1. 装好扩展后，打开教学平台页面没看到按钮、资料下载或 DDL 怎么办？</summary>
             <p>
               如果安装插件前网页已经打开，请先按 <strong>F5 刷新一次页面</strong>。另外请确认当前网址是
-              <code>kt.jmu.edu.cn</code> 或 <code>*.ketangpai.com</code>；互动课件按钮仅在进入课件播放页时显示，DDL 胶囊在首页、课程页与待办页右下角显示。
+              <code>kt.jmu.edu.cn</code> 或 <code>*.ketangpai.com</code>；互动课件按钮在课件播放页显示，「资料下载」胶囊在进入课程页或资料页的右下角（DDL 上方）显示，也可以直接点击浏览器工具栏的 SlideSaver 图标进入。
             </p>
           </details>
 
           <details class="faq-item">
-            <summary>2. 解压后的文件夹可以删掉吗？</summary>
+            <summary>2. v1.4.0 的「课程资料下载」支持文件夹和受限资料吗？</summary>
+            <p>
+              支持！在课程页点右下角「资料下载」打开面板后，可以点击文件夹逐层浏览，也可以勾选单个文件或整个文件夹一键递归顺序下载（下载中随时可点「取消下载」）。对于平台标记为限制下载的资料，插件会优先解析合法直连并自动补全后缀名；请仅用于个人学习复习，严格遵守授课教师与学校要求。
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>3. 解压后的文件夹可以删掉吗？</summary>
             <p>
               <strong>不能删除，也不要随意移动位置。</strong>离线加载模式下，浏览器每次启动都会直接从该文件夹读取插件代码；建议解压放到「文档」等常用目录中长期保留。
             </p>
           </details>
 
           <details class="faq-item">
-            <summary>3. 点 DDL 里的「同步」安全吗？会不会收集我的账号或密码？</summary>
+            <summary>4. 点「同步」或「资料下载」安全吗？会不会收集我的账号或密码？</summary>
             <p>
-              完全安全。插件 <strong>100% 在本地浏览器运行，没有后端服务器</strong>，不会读取、保存或外传你的密码、Cookie 与 Token。只有你手动点击「同步」时，才会临时复用当前已登录页面的会话，向学校教学平台发只读查询以校准作业、测试与互动答题状态。详情见
+              完全安全，且 v1.4.0 <strong>没有新增任何浏览器权限</strong>。插件 <strong>100% 在本地浏览器运行，没有后端服务器</strong>，不会保存或外传你的密码、Cookie 与 Token。只有你手动点击「同步」或「资料下载 / 重新提取」时，才会临时复用当前已登录页面会话向学校教学平台发只读查询。详情见
               <a href="./privacy.html">隐私说明</a>。
             </p>
           </details>
 
           <details class="faq-item">
-            <summary>4. 导出 PPT 图片时提示 HTTP 403 怎么办？</summary>
+            <summary>5. 导出 PPT 图片或下载资料时提示链接失效 / HTTP 403 怎么办？</summary>
             <p>
-              通常是平台签发的课件图片临时链接过期了，<strong>刷新一下当前课件页</strong> 再重新点击导出即可。如果授课教师或平台明确限制了访问权限，请遵守相关要求。
+              通常是平台签发的临时下载或图片签名链接过期了，<strong>刷新一下当前页面</strong>（或在资料面板中点「重新提取」）后再试即可。如果授课教师或平台明确限制了访问权限，请遵守相关要求。
             </p>
           </details>
 
           <details class="faq-item">
-            <summary>5. 我们学校也用课堂派/同类智慧教学平台，可以适配吗？</summary>
+            <summary>6. 我们学校也用课堂派/同类智慧教学平台，可以适配吗？</summary>
             <p>
               欢迎申请！只需在下方「反馈与联系」区域选择「新学校适配」，留下学校名称、登录页域名（例如 <code>https://kt.xxx.edu.cn</code>）和你最想用的功能即可，<strong>切勿附带个人账号或密码</strong>。
             </p>
           </details>
 
           <details class="faq-item">
-            <summary>6. 导出的课件和试题版权归谁？可以外传或用于商用吗？</summary>
+            <summary>7. 导出的课件、资料和试题版权归谁？可以外传或用于商用吗？</summary>
             <p>
               <strong>所有导出课件、试题与讲义的知识产权完整归属于原授课教师、所属学校或教学平台。</strong>SlideSaver 仅作为个人日常学习与期末复习的本地格式整理工具，导出内容<strong>仅限本人离线复习使用，严禁任何商业传播、付费倒卖或向公开平台、无关社群二次分发</strong>。因违反约定引发的一切师生纠纷、校纪处分、账号受限及法律责任均由使用者本人承担，与作者无关。如权利人认为涉及权益，可随时联系邮箱核实处理。详见
               <a href="./privacy.html#disclaimer">完整免责声明与版权协议</a>。
@@ -526,7 +610,7 @@
               <div class="form-row">
                 <label for="fb-type">反馈类型</label>
                 <select id="fb-type">
-                  <option value="Bug 反馈">Bug 反馈（界面/导出/DDL 同步异常）</option>
+                  <option value="Bug 反馈">Bug 反馈（课件 / 资料下载 / 错题 / DDL 异常）</option>
                   <option value="新学校适配">申请适配我的学校平台</option>
                   <option value="功能建议">功能建议与体验优化</option>
                 </select>

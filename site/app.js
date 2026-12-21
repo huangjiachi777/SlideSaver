@@ -70,10 +70,10 @@
   function bindConfigValues() {
     var map = {
       version: cfg.version || 'v1.4.0',
-      updatedAt: cfg.updatedAt || '2026-12-17',
+      updatedAt: cfg.updatedAt || '2026-12-21',
       supportedPlatforms: cfg.supportedPlatforms || '集美大学智慧教学平台（kt.jmu.edu.cn） · 课堂派',
       zipFileName: downloads.zipFileName || 'SlideSaver-v1.4.0.zip',
-      zipSizeHint: downloads.zipSizeHint || '约 200 KB · 含完整离线扩展包'
+      zipSizeHint: downloads.zipSizeHint || '约 294 KB · 含完整离线扩展包'
     };
 
     var nodes = document.querySelectorAll('[data-bind]');
@@ -128,7 +128,7 @@
       devLabel: '开发人员模式',
       devPos: '位于页面左侧栏',
       step4Title: '点击「加载解压缩的扩展」并刷新生效',
-      step4Desc: '点击页面顶部的「加载解压缩的扩展」，选中第 1 步解压出来的文件夹（含 manifest.json 那一层）；回到教学平台页面按 F5 刷新即可生效！',
+      step4Desc: '点击页面顶部的「加载解压缩的扩展」，选中第 1 步解压出来的文件夹（含 manifest.json 那一层）；回到教学平台页面按 F5 刷新，右下角出现 ● DDL（进入课程页还会显示「资料下载」）即可生效！',
       loadBtn: '加载解压缩的扩展'
     },
     chrome: {
@@ -139,7 +139,7 @@
       devLabel: '开发者模式',
       devPos: '位于页面右上角',
       step4Title: '点击「加载已解压的扩展程序」并刷新生效',
-      step4Desc: '点击左上角出现的「加载已解压的扩展程序」，选中第 1 步解压出来的文件夹（含 manifest.json 那一层）；回到教学平台页面按 F5 刷新即可生效！',
+      step4Desc: '点击左上角出现的「加载已解压的扩展程序」，选中第 1 步解压出来的文件夹（含 manifest.json 那一层）；回到教学平台页面按 F5 刷新，右下角出现 ● DDL（进入课程页还会显示「资料下载」）即可生效！',
       loadBtn: '加载已解压的扩展程序'
     }
   };
