@@ -9,7 +9,7 @@ window.SLIDESAVER_SITE_CONFIG = {
   productName: 'SlideSaver',
   tagline: '你的智慧教学期末复习全能助手',
   version: 'v1.4.0',
-  updatedAt: '2026-12-21',
+  updatedAt: '2026-12-22',
   supportedPlatforms: '集美大学智慧教学平台（kt.jmu.edu.cn） · 课堂派（*.ketangpai.com）',
 
   // 下载与商店链接
@@ -21,8 +21,11 @@ window.SLIDESAVER_SITE_CONFIG = {
     zipFileName: 'SlideSaver-v1.4.0.zip',
     zipSizeHint: '约 294 KB · 含完整离线扩展包',
 
-    // Microsoft Edge 扩展商店链接（留空则自动隐藏；过审后填入链接即可自动亮出“Edge 商店一键安装”主入口！）
-    edgeStoreUrl: '',
+    // Microsoft Edge 扩展商店链接（已上架；留空则自动隐藏）
+    edgeStoreUrl: 'https://microsoftedge.microsoft.com/addons/detail/slidesaver-%C2%B7-%E6%99%BA%E6%85%A7%E6%95%99%E5%AD%A6-ppt-%E4%B8%8E%E6%B5%8B%E8%AF%95/ekcphcenjnjhohpmcfoedaoflkbbampd?hl=zh-CN',
+
+    // Chrome 网上应用店链接（已上架；留空则自动隐藏）
+    chromeStoreUrl: 'https://chromewebstore.google.com/detail/slidesaver-%C2%B7-%E6%99%BA%E6%85%A7%E6%95%99%E5%AD%A6-ppt-%E4%B8%8E%E6%B5%8B%E8%AF%95/djhelammfaaejbjocgphmhmlbofbcbeg?hl=zh-CN',
 
     // 开源仓库地址（留空则隐藏 GitHub 链接）
     githubRepoUrl: 'https://github.com/huangjiachi777/SlideSaver'

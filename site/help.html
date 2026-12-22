@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>常见问题与反馈交流 · SlideSaver</title>
+  <meta
+    name="description"
+    content="SlideSaver 安装与使用常见问题解答、Bug 反馈、新学校智慧教学平台适配申请、QQ 交流群与作者联系方式。"
+  />
+  <link rel="icon" type="image/png" href="./assets/logo.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Unified Sticky Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/logo.png" alt="SlideSaver Logo" class="brand-logo" />
+        <span class="brand-name">SlideSaver</span>
+        <span class="version-pill" data-bind="version">v1.4.0</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="./index.html">首页</a>
+        <a href="./install.html">安装教程</a>
+        <a href="./help.html" class="is-current" aria-current="page">帮助与反馈</a>
+        <a href="./privacy.html">隐私说明</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="./install.html" class="btn btn-primary btn-sm">下载与教程</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Compact Subpage Hero -->
+    <section class="subpage-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="./index.html">首页</a>
+          <span>/</span>
+          <span>帮助与反馈</span>
+        </div>
+        <h1>常见问题与反馈交流</h1>
+        <p>遇到问题先看下方高频解答；需要反馈 Bug、申请适配你们学校平台或加入交流群，直接在下方联系即可。</p>
+        <div class="subpage-anchors">
+          <a href="#faq" class="btn btn-secondary btn-sm">常见问题</a>
+          <a href="#feedback" class="btn btn-secondary btn-sm">反馈与适配</a>
+          <a href="#contact" class="btn btn-secondary btn-sm">交流群与支持</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section section-subpage">
+      <div class="container container-narrow">
+        <div class="section-head section-head-tight">
+          <span class="section-eyebrow">常见问题</span>
+          <h2>安装与使用中的高频疑问</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>1. 装好扩展后，打开教学平台页面没看到按钮、资料下载或 DDL 怎么办？</summary>
+            <p>
+              如果安装插件前网页已经打开，请先按 <strong>F5 刷新一次页面</strong>。另外请确认当前网址是
+              <code>kt.jmu.edu.cn</code> 或 <code>*.ketangpai.com</code>；互动课件按钮在课件播放页显示，「资料下载」胶囊在进入课程页或资料页的右下角（DDL 上方）显示，也可以直接点击浏览器工具栏的 SlideSaver 图标进入。
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>2. v1.4.0 的「课程资料下载」支持文件夹和受限资料吗？</summary>
+            <p>
+              支持！在课程页点右下角「资料下载」打开面板后，可以点击文件夹逐层浏览，也可以勾选单个文件或整个文件夹一键递归顺序下载（下载中随时可点「取消下载」）。对于平台标记为限制下载的资料，插件会优先解析合法直连并自动补全后缀名；请仅用于个人学习复习，严格遵守授课教师与学校要求。
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>3. Chrome 和 Edge 都能在官方商店安装吗？和离线版有区别吗？</summary>
+            <p>
+              <strong>双商店均已正式上架，且与离线 ZIP 版功能完全一致！</strong>Edge 用户和可访问 Google 的 Chrome 用户均推荐直接通过官方商店一键安装，后续自动静默更新；如果国内网络不方便打开 Chrome 网上应用店，前往<a href="./install.html">下载与安装页</a>获取离线 ZIP 包 30 秒即可加载使用。
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>4. 离线安装时，解压后的文件夹可以删掉吗？</summary>
+            <p>
+              <strong>离线 ZIP 加载模式下不能删除，也不要随意移动位置</strong>（浏览器每次启动都会从该文件夹读取代码，建议放在「文档」目录长期保留）。如果你是通过 <strong>Edge 或 Chrome 官方商店</strong>一键安装的，则不涉及本地文件夹，完全无需操心。
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>5. 点「同步」或「资料下载」安全吗？会不会收集我的账号或密码？</summary>
+            <p>
+              完全安全，且 v1.4.0 <strong>没有新增任何浏览器权限</strong>。插件 <strong>100% 在本地浏览器运行，没有后端服务器</strong>，不会保存或外传你的密码、Cookie 与 Token。只有你手动点击「同步」或「资料下载 / 重新提取」时，才会临时复用当前已登录页面会话向学校教学平台发只读查询。详情见
+              <a href="./privacy.html">隐私说明</a>。
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>6. 导出 PPT 图片或下载资料时提示链接失效 / HTTP 403 怎么办？</summary>
+            <p>
+              通常是平台签发的临时下载或图片签名链接过期了，<strong>刷新一下当前页面</strong>（或在资料面板中点「重新提取」）后再试即可。如果授课教师或平台明确限制了访问权限，请遵守相关要求。
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>7. 我们学校也用课堂派/同类智慧教学平台，可以适配吗？</summary>
+            <p>
+              欢迎申请！只需在下方「反馈与联系」区域选择「新学校适配」，留下学校名称、登录页域名（例如 <code>https://kt.xxx.edu.cn</code>）和你最想用的功能即可，<strong>切勿附带个人账号或密码</strong>。
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>8. 导出的课件、资料和试题版权归谁？可以外传或用于商用吗？</summary>
+            <p>
+              <strong>所有导出课件、试题与讲义的知识产权完整归属于原授课教师、所属学校或教学平台。</strong>SlideSaver 仅作为个人日常学习与期末复习的本地格式整理工具，导出内容<strong>仅限本人离线复习使用，严禁任何商业传播、付费倒卖或向公开平台、无关社群二次分发</strong>。因违反约定引发的一切师生纠纷、校纪处分、账号受限及法律责任均由使用者本人承担，与作者无关。如权利人认为涉及权益，可随时联系邮箱核实处理。详见
+              <a href="./privacy.html#disclaimer">完整免责声明与版权协议</a>。
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feedback & Contact Section -->
+    <section id="feedback" class="section section-alt">
+      <div class="container">
+        <div class="section-head section-head-tight">
+          <span class="section-eyebrow">反馈与联系</span>
+          <h2>遇到 Bug、想要新功能或申请适配学校？随时找我</h2>
+          <p>用着顺手欢迎推荐给舍友；遇到异常附上插件弹窗底部的「脱敏诊断信息」能帮我最快定位。</p>
+        </div>
+
+        <div class="connect-grid">
+          <!-- Feedback Column -->
+          <div class="panel-card">
+            <div class="panel-card-head">
+              <h3>问题反馈 &amp; 新学校适配</h3>
+              <p>无需注册开发者账号，选好类型就能一键提交或复制反馈模板。</p>
+            </div>
+
+            <div class="feedback-links" id="feedback-external-links"></div>
+
+            <form id="feedback-helper-form" class="feedback-form">
+              <div class="form-row">
+                <label for="fb-type">反馈类型</label>
+                <select id="fb-type">
+                  <option value="Bug 反馈">Bug 反馈（课件 / 资料下载 / 错题 / DDL 异常）</option>
+                  <option value="新学校适配">申请适配我的学校平台</option>
+                  <option value="功能建议">功能建议与体验优化</option>
+                </select>
+              </div>
+
+              <div class="form-row">
+                <label for="fb-browser">浏览器与环境</label>
+                <input id="fb-browser" type="text" placeholder="自动检测，例如 Edge / Windows" />
+              </div>
+
+              <div class="form-row">
+                <label for="fb-desc">具体情况（可简短描述）</label>
+                <textarea id="fb-desc" rows="3" placeholder="例如：在 XX 课程的资料区或作业页点击同步后出现什么现象..."></textarea>
+              </div>
+
+              <div class="form-row">
+                <label for="fb-diag">脱敏诊断信息（可选，点插件弹窗底部「复制诊断信息」后粘贴）</label>
+                <textarea id="fb-diag" rows="2" placeholder="可选，不含账号和隐私"></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">一键复制规范反馈内容</button>
+                <button type="button" id="fb-open-mail-btn" class="btn btn-secondary is-hidden">直接发邮件</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Contact Column -->
+          <div id="contact" class="panel-card">
+            <div class="panel-card-head">
+              <h3>联系作者 &amp; 加入交流群</h3>
+              <p>新版本发布通知、答疑互助与高校定制交流都在这里。</p>
+            </div>
+
+            <div id="contact-cards" class="contact-list"></div>
+
+            <div id="coffee-card" class="coffee-card is-hidden">
+              <div class="coffee-copy">
+                <strong id="coffee-title">请作者喝杯冰美式 ☕</strong>
+                <p id="coffee-desc">SlideSaver 永久免费开源，如果帮你省下了期末周的宝贵时间，欢迎随缘支持。</p>
+                <a id="coffee-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm is-hidden">前往爱发电支持 ↗</a>
+              </div>
+              <div id="coffee-qr-wrap" class="coffee-qr-wrap is-hidden">
+                <img id="coffee-qr-img" src="./assets/coffee-qr.jpg" alt="微信赞赏码" class="coffee-qr-img" loading="lazy" />
+                <span class="coffee-qr-caption">微信扫码赞赏</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <strong>SlideSaver</strong>
+        <span>· 100% 本地运行 · 仅限个人学习复习 · 尊重教师版权</span>
+      </div>
+      <div class="footer-right">
+        <a href="./index.html">首页</a>
+        <a href="./install.html">安装教程</a>
+        <a href="./privacy.html">隐私与声明</a>
+        <a id="footer-github-link" href="#" target="_blank" rel="noopener noreferrer" class="is-hidden">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="site-toast" class="site-toast" role="status" aria-live="polite"></div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

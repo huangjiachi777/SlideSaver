@@ -66,11 +66,26 @@
     return typeof bvid === 'string' && /^BV[0-9A-Za-z]{6,20}$/.test(bvid.trim());
   }
 
+  // Legacy anchor redirects so old shared links (#install / #faq / #feedback) keep working cleanly
+  function handleLegacyHashRedirect() {
+    var path = (window.location.pathname || '').toLowerCase();
+    var isHome = path === '/' || path.endsWith('/index.html') || path.endsWith('/');
+    if (!isHome) return;
+    var hash = (window.location.hash || '').toLowerCase();
+    if (hash === '#install') {
+      window.location.replace('./install.html');
+    } else if (hash === '#faq') {
+      window.location.replace('./help.html#faq');
+    } else if (hash === '#feedback') {
+      window.location.replace('./help.html#feedback');
+    }
+  }
+
   // 1. Bind config text placeholders
   function bindConfigValues() {
     var map = {
       version: cfg.version || 'v1.4.0',
-      updatedAt: cfg.updatedAt || '2026-12-21',
+      updatedAt: cfg.updatedAt || '2026-12-22',
       supportedPlatforms: cfg.supportedPlatforms || '集美大学智慧教学平台（kt.jmu.edu.cn） · 课堂派',
       zipFileName: downloads.zipFileName || 'SlideSaver-v1.4.0.zip',
       zipSizeHint: downloads.zipSizeHint || '约 294 KB · 含完整离线扩展包'
@@ -95,18 +110,68 @@
       zipBtns[z].setAttribute('download', zipFile);
     }
 
-    // Optional Edge Store buttons (auto-shown once edgeStoreUrl is configured)
-    if (isSafeHttpUrl(downloads.edgeStoreUrl)) {
+    // Official Store primary buttons (Edge & Chrome Web Store)
+    var hasEdgeStore = isSafeHttpUrl(downloads.edgeStoreUrl);
+    var hasChromeStore = isSafeHttpUrl(downloads.chromeStoreUrl);
+
+    if (hasEdgeStore || hasChromeStore) {
       var heroEdge = document.getElementById('hero-edge-btn');
       var bannerEdge = document.getElementById('banner-edge-btn');
-      if (heroEdge) {
-        heroEdge.href = downloads.edgeStoreUrl.trim();
-        heroEdge.classList.remove('is-hidden');
+      var heroChrome = document.getElementById('hero-chrome-btn');
+      var bannerChrome = document.getElementById('banner-chrome-btn');
+      var heroZip = document.getElementById('hero-zip-btn');
+      var heroZipLabel = document.getElementById('hero-zip-label');
+      var bannerZip = document.getElementById('banner-zip-btn');
+      var bannerZipLabel = document.getElementById('banner-zip-label');
+      var edgeBadge = document.getElementById('edge-store-badge');
+      var chromeBadge = document.getElementById('chrome-store-badge');
+      var actionNote = document.getElementById('download-action-note');
+      var storeReadyHint = document.getElementById('store-ready-hint');
+
+      if (hasEdgeStore) {
+        var edgeUrl = downloads.edgeStoreUrl.trim();
+        if (heroEdge) {
+          heroEdge.href = edgeUrl;
+          heroEdge.classList.remove('is-hidden');
+        }
+        if (bannerEdge) {
+          bannerEdge.href = edgeUrl;
+          bannerEdge.classList.remove('is-hidden');
+        }
+        if (edgeBadge) edgeBadge.classList.remove('is-hidden');
       }
-      if (bannerEdge) {
-        bannerEdge.href = downloads.edgeStoreUrl.trim();
-        bannerEdge.classList.remove('is-hidden');
+
+      if (hasChromeStore) {
+        var chromeUrl = downloads.chromeStoreUrl.trim();
+        if (heroChrome) {
+          heroChrome.href = chromeUrl;
+          heroChrome.classList.remove('is-hidden');
+        }
+        if (bannerChrome) {
+          bannerChrome.href = chromeUrl;
+          bannerChrome.classList.remove('is-hidden');
+        }
+        if (chromeBadge) chromeBadge.classList.remove('is-hidden');
       }
+
+      if (heroZip) {
+        heroZip.classList.remove('btn-primary');
+        heroZip.classList.add('btn-secondary');
+      }
+      if (heroZipLabel) {
+        heroZipLabel.textContent = hasChromeStore ? '离线安装包 (ZIP)' : 'Chrome / 离线包 (ZIP)';
+      }
+      if (bannerZip) {
+        bannerZip.classList.remove('btn-primary', 'btn-lg');
+        bannerZip.classList.add('btn-secondary');
+      }
+      if (bannerZipLabel) {
+        bannerZipLabel.textContent = hasChromeStore
+          ? '下载离线 ZIP（直连 / 手动安装）'
+          : '下载离线 ZIP（Chrome / 手动）';
+      }
+      if (actionNote) actionNote.classList.remove('is-hidden');
+      if (storeReadyHint) storeReadyHint.classList.remove('is-hidden');
     }
 
     if (isSafeHttpUrl(downloads.githubRepoUrl)) {
@@ -173,13 +238,49 @@
       return;
     }
 
+    var hasEdgeStore = isSafeHttpUrl(downloads.edgeStoreUrl);
+    var hasChromeStore = isSafeHttpUrl(downloads.chromeStoreUrl);
+
     if (isEdge) {
       currentBrowser = 'edge';
-      if (detectText) detectText.textContent = '已识别 Microsoft Edge · 下方教程已自动对齐 Edge 步骤';
+      if (detectText) {
+        detectText.textContent = hasEdgeStore
+          ? '已识别 Microsoft Edge · 点上方按钮一键直装，国内直连且自动更新'
+          : '已识别 Microsoft Edge · 离线教程已自动对齐 Edge 步骤';
+      }
       if (fbBrowser && !fbBrowser.value) fbBrowser.value = 'Microsoft Edge / ' + osName;
     } else if (isChrome) {
       currentBrowser = 'chrome';
-      if (detectText) detectText.textContent = '已识别 Google Chrome · 下方教程已自动对齐 Chrome 步骤';
+      if (hasChromeStore) {
+        // Promote Chrome Web Store button to primary first slot for Chrome users
+        var heroGroup = document.getElementById('hero-cta-group');
+        var heroChromeBtn = document.getElementById('hero-chrome-btn');
+        var heroEdgeBtn = document.getElementById('hero-edge-btn');
+        if (heroGroup && heroChromeBtn && heroEdgeBtn) {
+          heroGroup.insertBefore(heroChromeBtn, heroEdgeBtn);
+          heroChromeBtn.classList.remove('btn-teal');
+          heroChromeBtn.classList.add('btn-primary');
+          heroEdgeBtn.classList.remove('btn-primary');
+          heroEdgeBtn.classList.add('btn-teal');
+        }
+        var bannerGroup = document.getElementById('banner-actions-group');
+        var bannerChromeBtn = document.getElementById('banner-chrome-btn');
+        var bannerEdgeBtn = document.getElementById('banner-edge-btn');
+        if (bannerGroup && bannerChromeBtn && bannerEdgeBtn) {
+          bannerGroup.insertBefore(bannerChromeBtn, bannerEdgeBtn);
+          bannerChromeBtn.classList.remove('btn-teal');
+          bannerChromeBtn.classList.add('btn-primary');
+          bannerEdgeBtn.classList.remove('btn-primary');
+          bannerEdgeBtn.classList.add('btn-teal');
+        }
+      }
+      if (detectText) {
+        detectText.textContent = hasChromeStore
+          ? '已识别 Google Chrome · 点上方一键直装，打不开商店可直接下离线包'
+          : hasEdgeStore
+            ? '已识别 Google Chrome · 请下载离线包（ZIP），教程已对齐 Chrome'
+            : '已识别 Google Chrome · 离线教程已自动对齐 Chrome 步骤';
+      }
       if (fbBrowser && !fbBrowser.value) fbBrowser.value = 'Google Chrome / ' + osName;
     } else {
       currentBrowser = 'edge';
@@ -562,6 +663,7 @@
   }
 
   // Init
+  handleLegacyHashRedirect();
   bindConfigValues();
   detectUserBrowser();
   initHeroShowcase();

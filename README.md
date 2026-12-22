@@ -8,6 +8,8 @@
 
 互动课件一键存 PDF（含 A4 笔记讲义版） · 课程资料区批量/文件夹递归下载 · 已交卷测试 & 互动答题三模式导出 · 全站极简 DDL 提醒
 
+[![Edge Add-ons](https://img.shields.io/badge/Edge%20%E6%89%A9%E5%B1%95%E5%95%86%E5%BA%97-%E4%B8%80%E9%94%AE%E5%AE%89%E8%A3%85-0078D7?style=flat-square&logo=microsoftedge&logoColor=white)](https://microsoftedge.microsoft.com/addons/detail/slidesaver-%C2%B7-%E6%99%BA%E6%85%A7%E6%95%99%E5%AD%A6-ppt-%E4%B8%8E%E6%B5%8B%E8%AF%95/ekcphcenjnjhohpmcfoedaoflkbbampd?hl=zh-CN)
+[![Chrome Web Store](https://img.shields.io/badge/Chrome%20%E5%BA%94%E7%94%A8%E5%95%86%E5%BA%97-%E4%B8%80%E9%94%AE%E5%AE%89%E8%A3%85-0F766E?style=flat-square&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/slidesaver-%C2%B7-%E6%99%BA%E6%85%A7%E6%95%99%E5%AD%A6-ppt-%E4%B8%8E%E6%B5%8B%E8%AF%95/djhelammfaaejbjocgphmhmlbofbcbeg?hl=zh-CN)
 [![Website](https://img.shields.io/badge/%E5%AE%98%E7%BD%91-slidesaver.pages.dev-2563EB?style=flat-square&logo=cloudflarepages&logoColor=white)](https://slidesaver.pages.dev/)
 ![Version](https://img.shields.io/badge/version-v1.4.0-2563EB?style=flat-square)
 ![Browser](https://img.shields.io/badge/Chrome%20%7C%20Edge-Manifest%20V3-0EA5E9?style=flat-square)
@@ -15,9 +17,13 @@
 ![License](https://img.shields.io/badge/License-MIT-6366F1?style=flat-square)
 
 <p>
-  <strong>🌐 <a href="https://slidesaver.pages.dev/">访问官网（一键下载安装包 + 45 秒安装视频教程）</a></strong>
+  <strong>🧩 <a href="https://microsoftedge.microsoft.com/addons/detail/slidesaver-%C2%B7-%E6%99%BA%E6%85%A7%E6%95%99%E5%AD%A6-ppt-%E4%B8%8E%E6%B5%8B%E8%AF%95/ekcphcenjnjhohpmcfoedaoflkbbampd?hl=zh-CN">Edge 商店一键安装</a></strong>
   &nbsp;·&nbsp;
-  <a href="#30-秒安装上手">30 秒安装步骤</a>
+  <strong>🧩 <a href="https://chromewebstore.google.com/detail/slidesaver-%C2%B7-%E6%99%BA%E6%85%A7%E6%95%99%E5%AD%A6-ppt-%E4%B8%8E%E6%B5%8B%E8%AF%95/djhelammfaaejbjocgphmhmlbofbcbeg?hl=zh-CN">Chrome 商店一键安装</a></strong>
+  &nbsp;·&nbsp;
+  <strong>🌐 <a href="https://slidesaver.pages.dev/">访问官网（含离线安装包与视频教程）</a></strong>
+  &nbsp;·&nbsp;
+  <a href="#安装上手">安装步骤</a>
   &nbsp;·&nbsp;
   <a href="https://slidesaver.pages.dev/privacy.html#disclaimer">免责声明与隐私说明</a>
 </p>
@@ -72,16 +78,32 @@ SlideSaver 是一款轻量、免费、开源的 Chrome / Edge 浏览器扩展，
 
 ---
 
-## 30 秒安装上手
+## 安装上手
 
 > 支持 **Microsoft Edge**、**Google Chrome** 及其他 Chromium 内核桌面浏览器。
 
-1. **下载扩展包**：推荐直接前往 **[SlideSaver 官网（slidesaver.pages.dev）](https://slidesaver.pages.dev/)** 一键下载最新版 `SlideSaver-v1.4.0.zip`（内含 45 秒中文配音视频教程与图文引导），并解压到常用文件夹（注意：解压后的文件夹不要删除或移动）。
+### 方式一：Microsoft Edge 扩展商店一键安装（国内直连 · 推荐）
+
+无需下载解压，后续新版本自动静默更新：
+
+1. 直接打开 **[Microsoft Edge 扩展商店 · SlideSaver](https://microsoftedge.microsoft.com/addons/detail/slidesaver-%C2%B7-%E6%99%BA%E6%85%A7%E6%95%99%E5%AD%A6-ppt-%E4%B8%8E%E6%B5%8B%E8%AF%95/ekcphcenjnjhohpmcfoedaoflkbbampd?hl=zh-CN)**，点击 **「获取」→「添加扩展」**。
+2. 回到已打开的教学平台页面按 **F5 刷新** 即可生效。
+
+### 方式二：Chrome 网上应用店一键安装（免解压 · 自动更新）
+
+1. 直接打开 **[Chrome 网上应用店 · SlideSaver](https://chromewebstore.google.com/detail/slidesaver-%C2%B7-%E6%99%BA%E6%85%A7%E6%95%99%E5%AD%A6-ppt-%E4%B8%8E%E6%B5%8B%E8%AF%95/djhelammfaaejbjocgphmhmlbofbcbeg?hl=zh-CN)**，点击 **「添加至 Chrome」**。
+2. 回到已打开的教学平台页面按 **F5 刷新** 即可生效。
+
+### 方式三：离线 ZIP 手动安装（30 秒 · 适合无法访问 Chrome 商店时）
+
+> 离线安装包与 Edge / Chrome 官方商店版功能完全一致。
+
+1. **下载扩展包**：前往 **[SlideSaver 官网（slidesaver.pages.dev）](https://slidesaver.pages.dev/)** 一键下载最新版 `SlideSaver-v1.4.0.zip`（内含 45 秒中文配音视频教程与图文引导），并解压到常用文件夹（注意：离线加载模式下解压后的文件夹不要删除或移动）。
    - *也可以点击本仓库右侧的 [Releases](../../releases) 或上方 `Code` → `Download ZIP` 下载。*
 2. **打开扩展管理页**：
-   - Edge 地址栏输入：`edge://extensions/`
    - Chrome 地址栏输入：`chrome://extensions/`
-3. **加载扩展**：打开页面上的 **「开发人员模式 / 开发者模式」** 开关 → 点击 **「加载解压缩的扩展 / 加载已解压的扩展程序」** → 选中包含 `manifest.json` 的文件夹即可。
+   - Edge 地址栏输入：`edge://extensions/`
+3. **加载扩展**：打开页面上的 **「开发者模式 / 开发人员模式」** 开关 → 点击 **「加载已解压的扩展程序 / 加载解压缩的扩展」** → 选中包含 `manifest.json` 的文件夹即可。
 4. **刷新生效**：若安装前已打开教学平台页面，刷新一次网页即可看到导出入口与右下角 `DDL` 胶囊。
 
 ---

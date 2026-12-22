@@ -6,50 +6,49 @@
   <title>SlideSaver · 智慧教学期末复习全能助手（官网）</title>
   <meta
     name="description"
-    content="SlideSaver 是一款免费开源的浏览器扩展，专为集美大学智慧教学平台与课堂派打造：互动课件一键存 PDF 与 A4 笔记讲义、课程资料区多级文件夹批量下载、已交卷测试与互动答题三模式导出、全科 DDL 一键同步与日历导出。"
+    content="SlideSaver 是一款免费开源的浏览器扩展，专为集美大学智慧教学平台与课堂派打造：互动课件存 A4 笔记讲义、课程资料区整夹批量下载、测试与错题三模式导出、全科 DDL 提醒。"
   />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="SlideSaver · 智慧教学期末复习全能助手" />
   <meta
     property="og:description"
-    content="互动课件存 A4 笔记讲义、课程资料多级文件夹批量下载、测试与互动答题三模式导出、全科 DDL 一键同步与日历提醒。100% 本地处理，免费开源。"
+    content="互动课件存 A4 笔记讲义、课程资料多级文件夹批量下载、测试与错题三模式导出、全科 DDL 提醒。100% 本地处理，免费开源。"
   />
   <meta property="og:image" content="https://slidesaver.pages.dev/assets/logo.png" />
   <link rel="icon" type="image/png" href="./assets/logo.png" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Sticky Navigation -->
+  <!-- Unified Sticky Navigation -->
   <header class="site-header">
     <div class="container nav-inner">
-      <a href="#top" class="brand">
+      <a href="./index.html" class="brand">
         <img src="./assets/logo.png" alt="SlideSaver Logo" class="brand-logo" />
         <span class="brand-name">SlideSaver</span>
         <span class="version-pill" data-bind="version">v1.4.0</span>
       </a>
 
       <nav class="nav-links" aria-label="主导航">
-        <a href="#features">核心功能</a>
-        <a href="#install">安装教程</a>
-        <a href="#faq">常见问题</a>
-        <a href="#feedback">反馈与联系</a>
+        <a href="./index.html" class="is-current" aria-current="page">首页</a>
+        <a href="./install.html">安装教程</a>
+        <a href="./help.html">帮助与反馈</a>
         <a href="./privacy.html">隐私说明</a>
       </nav>
 
       <div class="nav-actions">
-        <a id="nav-download-btn" href="#install" class="btn btn-primary btn-sm">下载安装包</a>
+        <a href="./install.html" class="btn btn-primary btn-sm">下载与教程</a>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero Section -->
-    <section class="hero">
+    <!-- Minimal Hero Section -->
+    <section class="hero hero-minimal">
       <div class="container hero-grid">
         <div class="hero-copy">
           <div class="hero-eyebrow">
-            <span class="eyebrow-tag">v1.4.0 新功能</span>
-            <span>新增课程资料批量下载 · 免费开源 · 100% 本地运行</span>
+            <span class="eyebrow-tag" id="hero-store-tag">Edge / Chrome 双商店已上架</span>
+            <span><span data-bind="version">v1.4.0</span> · 免费开源</span>
           </div>
 
           <h1>
@@ -58,40 +57,45 @@
           </h1>
 
           <p class="hero-subtitle">
-            集美大学智慧教学平台与课堂派专属助手。30 秒离线装好，互动课件、课程资料、错题整理与全科 DDL 提醒一站搞定。
+            集美大学智慧教学平台与课堂派纯本地助手，双官方商店一键直装。
           </p>
 
-          <div class="hero-cta">
-            <a id="hero-edge-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-teal btn-lg is-hidden">
+          <div class="hero-cta" id="hero-cta-group">
+            <a id="hero-edge-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg is-hidden">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-              Edge 商店一键安装
+              <span>Edge 商店一键安装</span>
+            </a>
+            <a id="hero-chrome-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-teal btn-lg is-hidden">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Chrome 商店一键安装</span>
             </a>
             <a id="hero-zip-btn" href="./downloads/SlideSaver-v1.4.0.zip" download class="btn btn-primary btn-lg">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-              <span>下载离线安装包</span>
-              <span class="btn-meta" data-bind="version">v1.4.0</span>
+              <span id="hero-zip-label">离线安装包 (ZIP)</span>
             </a>
-            <a href="#install" class="btn btn-secondary btn-lg">查看安装教程</a>
+            <a href="./install.html" class="btn btn-secondary btn-lg">离线教程 →</a>
           </div>
 
           <div class="browser-detect-note" id="browser-detect-note">
             <span class="dot-live"></span>
-            <span id="browser-detect-text">支持 Edge / Chrome 桌面浏览器</span>
+            <span id="browser-detect-text">双商店免解压直装 · 打不开 Chrome 商店可直接用离线包</span>
           </div>
 
           <p class="hero-pledge">
-            仅限个人学习复习，严禁商业传播 · 资料版权归授课教师所有 · <a href="./privacy.html#disclaimer">查看完整免责声明</a>
+            100% 本地运行 · 仅限个人学习复习 · <a href="./privacy.html#disclaimer">免责声明与版权归属</a>
           </p>
 
           <div class="mobile-notice is-hidden" id="mobile-notice">
             <div class="mobile-notice-text">
-              <strong>当前为手机端访问</strong>：浏览器扩展需要在电脑端 Edge / Chrome 安装。复制官网链接发到电脑浏览器打开即可！
+              <strong>当前为手机端</strong>：扩展需在电脑端 Edge / Chrome 安装，复制链接发到电脑打开即可。
             </div>
-            <button type="button" id="copy-site-url-btn" class="btn btn-primary btn-xs">复制官网链接</button>
+            <button type="button" id="copy-site-url-btn" class="btn btn-primary btn-xs">复制链接</button>
           </div>
         </div>
 
@@ -133,7 +137,7 @@
                       <span class="mock-res-icon is-folder">📁</span>
                       <div class="u-info">
                         <span class="u-name">往年真题与范文</span>
-                        <span class="u-sub">多级文件夹 · 含 8 份资料 · 点进钻取</span>
+                        <span class="u-sub">多级文件夹 · 含 8 份资料</span>
                       </div>
                       <span class="mock-res-tag is-folder">整夹下载</span>
                     </div>
@@ -141,7 +145,7 @@
                       <span class="mock-res-icon is-pptx">PPT</span>
                       <div class="u-info">
                         <span class="u-name">第七章 期末重点串讲.pptx</span>
-                        <span class="u-sub">受限资料 · 4.2 MB · 自动补全后缀</span>
+                        <span class="u-sub">受限资料 · 自动补全后缀</span>
                       </div>
                       <span class="mock-res-tag is-amber">直连下载</span>
                     </div>
@@ -155,7 +159,7 @@
                     </div>
                   </div>
                 </div>
-                <div class="sc-caption">课程页右下角「资料下载」胶囊一键呼出 · 支持整夹递归批量保存</div>
+                <div class="sc-caption">课程页右下角一键呼出 · 支持整夹递归批量保存</div>
               </div>
 
               <!-- Slide 1: DDL Popover Focus -->
@@ -177,7 +181,7 @@
                       <span class="u-dot u-urgent"></span>
                       <div class="u-info">
                         <span class="u-name">第三章 课后作业</span>
-                        <span class="u-sub">财务管理 · 作业 · 12/18 23:59</span>
+                        <span class="u-sub">财务管理 · 12/18 23:59</span>
                       </div>
                       <span class="u-time is-urgent">剩 18 小时</span>
                     </div>
@@ -185,7 +189,7 @@
                       <span class="u-dot u-soon"></span>
                       <div class="u-info">
                         <span class="u-name">期末微调研论文</span>
-                        <span class="u-sub">形势与政策 · 作业 · 12/20 14:34</span>
+                        <span class="u-sub">形势与政策 · 12/20 14:34</span>
                       </div>
                       <span class="u-time is-soon">剩 3 天</span>
                     </div>
@@ -193,13 +197,13 @@
                       <span class="u-dot u-upcoming"></span>
                       <div class="u-info">
                         <span class="u-name">第八章 单元测试</span>
-                        <span class="u-sub">经济法 · 测试 · 12/24 22:00</span>
+                        <span class="u-sub">经济法 · 12/24 22:00</span>
                       </div>
                       <span class="u-time is-upcoming">剩 7 天</span>
                     </div>
                   </div>
                 </div>
-                <div class="sc-caption">右下角轻量化悬浮提醒 · 自动过滤已提交任务</div>
+                <div class="sc-caption">右下角悬浮提醒 · 自动过滤已提交任务</div>
               </div>
 
               <!-- Slide 2: PPT Export Focus -->
@@ -225,7 +229,7 @@
                     </div>
                   </div>
                 </div>
-                <div class="sc-caption">原生融入课件顶部栏 · 同步支持高清与原图无损</div>
+                <div class="sc-caption">原生融入课件顶部栏 · 支持高清与原图无损</div>
               </div>
 
               <!-- Slide 3: Exam Export Focus -->
@@ -247,7 +251,7 @@
                     <span>Markdown (.md)</span>
                   </div>
                 </div>
-                <div class="sc-caption">自动美化数学符号（α / σ² / ∑）并内嵌试题附图</div>
+                <div class="sc-caption">自动美化数学符号（α / σ² / ∑）并内嵌附图</div>
               </div>
             </div>
           </div>
@@ -255,18 +259,16 @@
       </div>
     </section>
 
-    <!-- Features Section (Visual-First Bento Cards) -->
-    <section id="features" class="section">
+    <!-- Minimal Features Section (Visual-First 2x2) -->
+    <section id="features" class="section section-compact">
       <div class="container">
-        <div class="section-head">
-          <span class="section-eyebrow">核心功能</span>
-          <h2>期末复习四件事，一键搞定</h2>
-          <p>纯本地浏览器运行，无后端服务器，不上传任何学习数据，且不新增额外权限。</p>
+        <div class="section-head section-head-tight">
+          <span class="section-eyebrow">核心能力</span>
+          <h2>期末复习四件事，一个插件搞定</h2>
         </div>
 
         <div class="feature-grid">
-          <!-- Bento 1 -->
-          <article class="feature-card">
+          <article class="feature-card feature-card-clean">
             <div class="bento-art art-blue" aria-hidden="true">
               <div class="art-sheet">
                 <div class="art-slide-box"></div>
@@ -277,15 +279,9 @@
             </div>
             <h3>互动课件存讲义</h3>
             <p class="feature-lead">原画高清或 A4 笔记讲义一键存 PDF，打印省一半纸。</p>
-            <div class="feature-chips">
-              <span>A4 讲义排版</span>
-              <span>原图无损</span>
-              <span>已导出记忆</span>
-            </div>
           </article>
 
-          <!-- Bento 2 (v1.4.0 NEW) -->
-          <article class="feature-card is-highlight">
+          <article class="feature-card feature-card-clean is-highlight">
             <div class="bento-art art-sky" aria-hidden="true">
               <div class="art-res-preview">
                 <div class="art-res-folder">📁 课程资料 / 多级目录</div>
@@ -301,17 +297,10 @@
               <h3>课程资料批量下载</h3>
               <span class="feature-new-pill">v1.4.0 新增</span>
             </div>
-            <p class="feature-lead">一键扫描课程资料区与多级子文件夹，支持搜索筛选、勾选及整夹递归顺序下载，自动识别直连与受限附件。</p>
-            <div class="feature-chips">
-              <span>多级目录钻取</span>
-              <span>整夹递归下载</span>
-              <span>受限资料直连</span>
-              <span>已导出标记</span>
-            </div>
+            <p class="feature-lead">多级文件夹钻取与整夹递归打包，受限资料直连保存。</p>
           </article>
 
-          <!-- Bento 3 -->
-          <article class="feature-card">
+          <article class="feature-card feature-card-clean">
             <div class="bento-art art-indigo" aria-hidden="true">
               <div class="art-doc-stack">
                 <span class="art-doc is-word">DOCX</span>
@@ -321,16 +310,10 @@
               <span class="art-float-badge is-indigo">α · ∑ · σ²</span>
             </div>
             <h3>测试 &amp; 错题导出</h3>
-            <p class="feature-lead">已交卷测试与互动答题三模式导出，自动美化公式与附图。</p>
-            <div class="feature-chips">
-              <span>完整复习</span>
-              <span>空白刷题</span>
-              <span>仅导错题</span>
-            </div>
+            <p class="feature-lead">完整复习、空白刷题、错题本三模式，公式附图自动美化。</p>
           </article>
 
-          <!-- Bento 4 -->
-          <article class="feature-card">
+          <article class="feature-card feature-card-clean">
             <div class="bento-art art-teal" aria-hidden="true">
               <div class="art-ddl-preview">
                 <div class="art-ddl-pill"><i class="u-dot u-urgent"></i> DDL · 3</div>
@@ -341,324 +324,42 @@
               </div>
             </div>
             <h3>全科 DDL 提醒</h3>
-            <p class="feature-lead">几秒校准全科作业与测试进度，支持导出手机日历提醒。</p>
-            <div class="feature-chips">
-              <span>过滤已提交</span>
-              <span>补全测试名</span>
-              <span>.ics 日历</span>
-            </div>
+            <p class="feature-lead">一键校准作业与测试截止时间，支持导出手机日历提醒。</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Install & Tutorial Section -->
-    <section id="install" class="section section-alt">
+    <!-- Clean Subpage Portals (Details Live on Dedicated Pages) -->
+    <section class="section section-alt section-portals">
       <div class="container">
-        <div class="section-head">
-          <span class="section-eyebrow">下载与安装部署</span>
-          <h2>30 秒完成 ZIP 离线安装，零代码基础也能轻松上手</h2>
-          <p>支持 Windows 与 macOS 桌面端 Microsoft Edge / Google Chrome 浏览器，全程离线加载。</p>
-        </div>
-
-        <!-- Download Highlight Card -->
-        <div class="download-banner">
-          <div class="download-info">
-            <div class="download-title-row">
-              <h3>SlideSaver 浏览器扩展安装包（ZIP）</h3>
-              <span class="version-pill" data-bind="version">v1.4.0</span>
+        <div class="portal-grid">
+          <a href="./install.html" class="portal-card">
+            <div class="portal-icon is-blue" aria-hidden="true">📦</div>
+            <div class="portal-body">
+              <h3>下载与离线安装教程</h3>
+              <p>查看 v1.4.0 更新亮点、4 步离线图文与 45 秒配音视频教程。</p>
             </div>
-            <p class="download-meta">
-              <span data-bind="zipSizeHint">约 294 KB · 含完整离线扩展包</span>
-              <span class="sep">·</span>
-              <span>更新日期：<span data-bind="updatedAt">2026-12-21</span></span>
-            </p>
-            <div class="download-tips">
-              <p class="release-highlights">
-                ✨ <strong>v1.4.0 更新亮点</strong>：新增<strong>课程资料区下载</strong>功能——进入课程页后右下角自动出现「资料下载」胶囊（也可在插件弹窗中打开），支持多级文件夹钻取、关键词筛选、多选与整夹递归批量下载、已导出标记及受限资料直连；<strong>零新增浏览器权限</strong>。
-              </p>
-              <p class="download-tip">
-                ⚠️ <strong>重要提示</strong>：下载后请先<strong>解压成文件夹</strong>放到固定位置（例如「文档」目录），安装后<strong>不要删除或移动该文件夹</strong>。
-              </p>
-              <p class="usage-pledge">
-                📜 <strong>使用约定与免责声明</strong>：导出课件与试题<strong>版权完整归属原授课教师及权利人</strong>，<strong>仅限本人学习复习，严禁商业传播、倒卖或公开二次分发</strong>；因违规使用引发的一切师生纠纷、校纪或法律责任均由使用者自负，与作者无关。点击下载即视为同意<a href="./privacy.html#disclaimer">《完整免责声明与版权协议》</a>。
-              </p>
+            <span class="portal-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a href="./help.html" class="portal-card">
+            <div class="portal-icon is-teal" aria-hidden="true">💬</div>
+            <div class="portal-body">
+              <h3>常见问题与反馈交流</h3>
+              <p>高频疑问解答、新学校平台适配申请、QQ 交流群与赞赏支持。</p>
             </div>
-          </div>
-          <div class="download-actions">
-            <a id="banner-zip-btn" href="./downloads/SlideSaver-v1.4.0.zip" download class="btn btn-primary btn-lg">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-              一键下载 ZIP 安装包
-            </a>
-            <a id="banner-edge-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-teal btn-sm is-hidden">
-              或前往 Edge 官方商店直装 →
-            </a>
-          </div>
-        </div>
+            <span class="portal-arrow" aria-hidden="true">→</span>
+          </a>
 
-        <!-- Tutorial Format Tabs -->
-        <div class="tutorial-switcher" role="tablist" aria-label="教程形式切换">
-          <button type="button" class="tab-pill is-active" data-tutorial-tab="guide" role="tab" aria-selected="true">
-            图文分步教程（推荐）
-          </button>
-          <button type="button" class="tab-pill" data-tutorial-tab="video" role="tab" aria-selected="false">
-            视频安装教程
-          </button>
-        </div>
-
-        <!-- Panel 1: Step-by-step Illustrated Guide -->
-        <div id="panel-guide" class="tutorial-panel">
-          <div class="browser-bar">
-            <div class="browser-switch" role="group" aria-label="选择你的浏览器">
-              <span class="browser-label">你的浏览器：</span>
-              <button type="button" class="seg-btn is-active" data-browser="edge">Microsoft Edge</button>
-              <button type="button" class="seg-btn" data-browser="chrome">Google Chrome</button>
+          <a href="./privacy.html" class="portal-card">
+            <div class="portal-icon is-indigo" aria-hidden="true">🛡️</div>
+            <div class="portal-body">
+              <h3>隐私说明与版权声明</h3>
+              <p>100% 本地运行说明、零新增权限详情与完整免责条款。</p>
             </div>
-
-            <div class="quick-copy-box">
-              <span class="copy-label">扩展管理页地址：</span>
-              <code id="ext-url-code">edge://extensions/</code>
-              <button type="button" id="copy-ext-url-btn" class="btn btn-secondary btn-xs">一键复制</button>
-            </div>
-          </div>
-
-          <div class="steps-grid">
-            <!-- Step 1 -->
-            <div class="step-card">
-              <div class="step-num">步骤 1</div>
-              <h4>下载并解压 ZIP 压缩包</h4>
-              <p>
-                点击上方按钮下载 <code data-bind="zipFileName">SlideSaver-v1.4.0.zip</code>，右键压缩包选择
-                <strong>「全部解压缩」</strong>，得到一个普通文件夹（里面能直接看到 <code>manifest.json</code>）。
-              </p>
-              <div class="step-diagram" aria-hidden="true">
-                <div class="diag-file">
-                  <span class="diag-zip-icon">ZIP</span>
-                  <span class="diag-fname" data-bind="zipFileName">SlideSaver-v1.4.0.zip</span>
-                </div>
-                <div class="diag-arrow">→ 右键「全部解压缩」→</div>
-                <div class="diag-folder">
-                  <span class="diag-dir-icon">📁</span>
-                  <span>SlideSaver/（保留勿删）</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Step 2 -->
-            <div class="step-card">
-              <div class="step-num">步骤 2</div>
-              <h4>打开浏览器扩展管理页</h4>
-              <p>
-                点击上方 <strong>「一键复制」</strong>，把 <code id="step2-url-text">edge://extensions/</code>
-                粘贴到浏览器顶部地址栏，按下键盘 <strong>Enter 回车键</strong> 即可进入扩展管理页。
-              </p>
-              <div class="step-diagram" aria-hidden="true">
-                <div class="diag-omnibox">
-                  <span class="diag-lock">🔒</span>
-                  <span class="diag-url" id="diag-url-text">edge://extensions/</span>
-                  <span class="diag-enter">Enter ↵</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Step 3 -->
-            <div class="step-card">
-              <div class="step-num">步骤 3</div>
-              <h4 id="step3-title">开启「开发人员模式」</h4>
-              <p id="step3-desc">
-                在 Edge 扩展页的<strong>左下角 / 左侧栏</strong>找到「开发人员模式」开关，点击将其打开（开关变蓝）。
-              </p>
-              <div class="step-diagram" aria-hidden="true">
-                <div class="diag-toggle-row">
-                  <span id="diag-dev-label">开发人员模式</span>
-                  <span class="diag-switch is-on"><i></i></span>
-                </div>
-                <div class="diag-hint-tag" id="diag-dev-pos">位于页面左侧栏</div>
-              </div>
-            </div>
-
-            <!-- Step 4 -->
-            <div class="step-card">
-              <div class="step-num">步骤 4</div>
-              <h4 id="step4-title">加载解压文件夹并刷新生效</h4>
-              <p id="step4-desc">
-                点击页面顶部的 <strong>「加载解压缩的扩展」</strong> 按钮，选中第 1 步解压出来的文件夹；回到教学平台页面按
-                <strong>F5 刷新</strong>，右下角出现 <code>● DDL</code>（进入课程页还会显示 <code>资料下载</code>）即安装成功！
-              </p>
-              <div class="step-diagram" aria-hidden="true">
-                <div class="diag-btn-row">
-                  <span class="diag-action-btn" id="diag-load-btn">加载解压缩的扩展</span>
-                  <span class="diag-arrow-sm">→</span>
-                  <span class="diag-success-pill">● DDL / 资料下载已生效</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="upgrade-note">
-            <strong>如何升级新版本？</strong>
-            下载新版 ZIP 解压并覆盖原文件夹（或在扩展页先移除旧版再加载新版），点击扩展卡片上的「刷新」图标即可，你的历史导出记录与偏好会自动保留。
-          </div>
-        </div>
-
-        <!-- Panel 2: Video Tutorial -->
-        <div id="panel-video" class="tutorial-panel is-hidden">
-          <div class="video-card">
-            <div class="video-head">
-              <div>
-                <h3 id="video-title">40 秒看懂 ZIP 解压与浏览器加载安装</h3>
-                <p class="video-sub">
-                  时长：<span id="video-duration">约 40 秒</span> · 跟着操作一遍就能装好
-                </p>
-              </div>
-              <a id="video-watch-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm is-hidden">
-                去外部全屏观看 →
-              </a>
-            </div>
-            <div id="video-stage" class="video-stage"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ Section -->
-    <section id="faq" class="section">
-      <div class="container container-narrow">
-        <div class="section-head">
-          <span class="section-eyebrow">常见问题</span>
-          <h2>安装与使用中的高频疑问</h2>
-        </div>
-
-        <div class="faq-list">
-          <details class="faq-item" open>
-            <summary>1. 装好扩展后，打开教学平台页面没看到按钮、资料下载或 DDL 怎么办？</summary>
-            <p>
-              如果安装插件前网页已经打开，请先按 <strong>F5 刷新一次页面</strong>。另外请确认当前网址是
-              <code>kt.jmu.edu.cn</code> 或 <code>*.ketangpai.com</code>；互动课件按钮在课件播放页显示，「资料下载」胶囊在进入课程页或资料页的右下角（DDL 上方）显示，也可以直接点击浏览器工具栏的 SlideSaver 图标进入。
-            </p>
-          </details>
-
-          <details class="faq-item">
-            <summary>2. v1.4.0 的「课程资料下载」支持文件夹和受限资料吗？</summary>
-            <p>
-              支持！在课程页点右下角「资料下载」打开面板后，可以点击文件夹逐层浏览，也可以勾选单个文件或整个文件夹一键递归顺序下载（下载中随时可点「取消下载」）。对于平台标记为限制下载的资料，插件会优先解析合法直连并自动补全后缀名；请仅用于个人学习复习，严格遵守授课教师与学校要求。
-            </p>
-          </details>
-
-          <details class="faq-item">
-            <summary>3. 解压后的文件夹可以删掉吗？</summary>
-            <p>
-              <strong>不能删除，也不要随意移动位置。</strong>离线加载模式下，浏览器每次启动都会直接从该文件夹读取插件代码；建议解压放到「文档」等常用目录中长期保留。
-            </p>
-          </details>
-
-          <details class="faq-item">
-            <summary>4. 点「同步」或「资料下载」安全吗？会不会收集我的账号或密码？</summary>
-            <p>
-              完全安全，且 v1.4.0 <strong>没有新增任何浏览器权限</strong>。插件 <strong>100% 在本地浏览器运行，没有后端服务器</strong>，不会保存或外传你的密码、Cookie 与 Token。只有你手动点击「同步」或「资料下载 / 重新提取」时，才会临时复用当前已登录页面会话向学校教学平台发只读查询。详情见
-              <a href="./privacy.html">隐私说明</a>。
-            </p>
-          </details>
-
-          <details class="faq-item">
-            <summary>5. 导出 PPT 图片或下载资料时提示链接失效 / HTTP 403 怎么办？</summary>
-            <p>
-              通常是平台签发的临时下载或图片签名链接过期了，<strong>刷新一下当前页面</strong>（或在资料面板中点「重新提取」）后再试即可。如果授课教师或平台明确限制了访问权限，请遵守相关要求。
-            </p>
-          </details>
-
-          <details class="faq-item">
-            <summary>6. 我们学校也用课堂派/同类智慧教学平台，可以适配吗？</summary>
-            <p>
-              欢迎申请！只需在下方「反馈与联系」区域选择「新学校适配」，留下学校名称、登录页域名（例如 <code>https://kt.xxx.edu.cn</code>）和你最想用的功能即可，<strong>切勿附带个人账号或密码</strong>。
-            </p>
-          </details>
-
-          <details class="faq-item">
-            <summary>7. 导出的课件、资料和试题版权归谁？可以外传或用于商用吗？</summary>
-            <p>
-              <strong>所有导出课件、试题与讲义的知识产权完整归属于原授课教师、所属学校或教学平台。</strong>SlideSaver 仅作为个人日常学习与期末复习的本地格式整理工具，导出内容<strong>仅限本人离线复习使用，严禁任何商业传播、付费倒卖或向公开平台、无关社群二次分发</strong>。因违反约定引发的一切师生纠纷、校纪处分、账号受限及法律责任均由使用者本人承担，与作者无关。如权利人认为涉及权益，可随时联系邮箱核实处理。详见
-              <a href="./privacy.html#disclaimer">完整免责声明与版权协议</a>。
-            </p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- Feedback & Contact Section -->
-    <section id="feedback" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-eyebrow">反馈与联系</span>
-          <h2>遇到 Bug、想要新功能或申请适配学校？随时找我</h2>
-          <p>用着顺手欢迎推荐给舍友；遇到任何异常，附上插件弹窗底部的「脱敏诊断信息」能帮我最快定位！</p>
-        </div>
-
-        <div class="connect-grid">
-          <!-- Feedback Column -->
-          <div class="panel-card">
-            <div class="panel-card-head">
-              <h3>问题反馈 &amp; 新学校适配</h3>
-              <p>无需注册开发者账号，选好类型就能一键提交或复制反馈模板。</p>
-            </div>
-
-            <div class="feedback-links" id="feedback-external-links"></div>
-
-            <form id="feedback-helper-form" class="feedback-form">
-              <div class="form-row">
-                <label for="fb-type">反馈类型</label>
-                <select id="fb-type">
-                  <option value="Bug 反馈">Bug 反馈（课件 / 资料下载 / 错题 / DDL 异常）</option>
-                  <option value="新学校适配">申请适配我的学校平台</option>
-                  <option value="功能建议">功能建议与体验优化</option>
-                </select>
-              </div>
-
-              <div class="form-row">
-                <label for="fb-browser">浏览器与环境</label>
-                <input id="fb-browser" type="text" placeholder="自动检测，例如 Edge / Windows" />
-              </div>
-
-              <div class="form-row">
-                <label for="fb-desc">具体情况（可简短描述）</label>
-                <textarea id="fb-desc" rows="3" placeholder="例如：在 XX 课程的作业页点击同步后，某条已提交任务仍然显示在待处理..."></textarea>
-              </div>
-
-              <div class="form-row">
-                <label for="fb-diag">脱敏诊断信息（可选，点插件弹窗底部「复制诊断信息」后粘贴）</label>
-                <textarea id="fb-diag" rows="2" placeholder="可选，不含账号和隐私"></textarea>
-              </div>
-
-              <div class="form-actions">
-                <button type="submit" class="btn btn-primary">一键复制规范反馈内容</button>
-                <button type="button" id="fb-open-mail-btn" class="btn btn-secondary is-hidden">直接发邮件</button>
-              </div>
-            </form>
-          </div>
-
-          <!-- Contact Column -->
-          <div class="panel-card">
-            <div class="panel-card-head">
-              <h3>联系作者 &amp; 加入交流群</h3>
-              <p>新版本发布通知、答疑互助与高校定制交流都在这里。</p>
-            </div>
-
-            <div id="contact-cards" class="contact-list"></div>
-
-            <div id="coffee-card" class="coffee-card is-hidden">
-              <div class="coffee-copy">
-                <strong id="coffee-title">请作者喝杯冰美式 ☕</strong>
-                <p id="coffee-desc">SlideSaver 永久免费开源，如果帮你省下了期末周的宝贵时间，欢迎随缘支持。</p>
-                <a id="coffee-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm is-hidden">前往爱发电支持 ↗</a>
-              </div>
-              <div id="coffee-qr-wrap" class="coffee-qr-wrap is-hidden">
-                <img id="coffee-qr-img" src="./assets/coffee-qr.jpg" alt="微信赞赏码" class="coffee-qr-img" loading="lazy" />
-                <span class="coffee-qr-caption">微信扫码赞赏</span>
-              </div>
-            </div>
-          </div>
+            <span class="portal-arrow" aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
     </section>
@@ -668,13 +369,13 @@
     <div class="container footer-inner">
       <div class="footer-left">
         <strong>SlideSaver</strong>
-        <span>· 100% 本地运行 · 仅限个人学习复习，严禁商业传播 · 尊重教师劳动成果</span>
+        <span>· 100% 本地运行 · 仅限个人学习复习 · 尊重教师版权</span>
       </div>
       <div class="footer-right">
-        <a href="./privacy.html#disclaimer">免责声明与版权协议</a>
-        <a href="./privacy.html#privacy">隐私说明</a>
-        <a id="footer-github-link" href="#" target="_blank" rel="noopener noreferrer" class="is-hidden">GitHub 源码</a>
-        <a href="#top">回到顶部 ↑</a>
+        <a href="./install.html">安装教程</a>
+        <a href="./help.html">帮助与反馈</a>
+        <a href="./privacy.html">隐私与声明</a>
+        <a id="footer-github-link" href="#" target="_blank" rel="noopener noreferrer" class="is-hidden">GitHub</a>
       </div>
     </div>
   </footer>
