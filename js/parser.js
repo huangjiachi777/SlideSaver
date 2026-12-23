@@ -19,6 +19,7 @@
   var ALLOWED_IMAGE_HOST_SUFFIXES = [
     '.jmu.edu.cn',
     '.ketangpai.com',
+    '.ketangpai.cn',
     '.aliyuncs.com',
     '.myqcloud.com'
   ];

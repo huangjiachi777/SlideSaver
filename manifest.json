@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extensionName__",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "__MSG_extensionDescription__",
   "default_locale": "zh_CN",
   "icons": {
@@ -30,6 +30,7 @@
     "https://kt.jmu.edu.cn/*",
     "https://ktoss.jmu.edu.cn/*",
     "https://*.ketangpai.com/*",
+    "https://*.ketangpai.cn/*",
     "https://*.aliyuncs.com/*",
     "https://*.myqcloud.com/*"
   ],
@@ -37,7 +38,8 @@
     {
       "matches": [
         "https://kt.jmu.edu.cn/*",
-        "https://*.ketangpai.com/*"
+        "https://*.ketangpai.com/*",
+        "https://*.ketangpai.cn/*"
       ],
       "run_at": "document_start",
       "world": "MAIN",
@@ -48,7 +50,8 @@
     {
       "matches": [
         "https://kt.jmu.edu.cn/*",
-        "https://*.ketangpai.com/*"
+        "https://*.ketangpai.com/*",
+        "https://*.ketangpai.cn/*"
       ],
       "run_at": "document_start",
       "js": [

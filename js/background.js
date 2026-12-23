@@ -14,8 +14,12 @@ function isHostInDomain(host, domain) {
   return host === domain || host.endsWith('.' + domain);
 }
 
+function isKetangpaiHost(host) {
+  return isHostInDomain(host, 'ketangpai.com') || isHostInDomain(host, 'ketangpai.cn');
+}
+
 function isClassroomHost(host) {
-  return host === 'kt.jmu.edu.cn' || isHostInDomain(host, 'ketangpai.com');
+  return host === 'kt.jmu.edu.cn' || isKetangpaiHost(host);
 }
 
 function isPlatformImageHost(host) {
@@ -190,8 +194,8 @@ function isSamePlatformFamily(senderHost, targetHost) {
   if (s === 'kt.jmu.edu.cn') {
     return t === 'kt.jmu.edu.cn' || t === 'ktoss.jmu.edu.cn';
   }
-  if (isHostInDomain(s, 'ketangpai.com')) {
-    return isHostInDomain(t, 'ketangpai.com');
+  if (isKetangpaiHost(s)) {
+    return isKetangpaiHost(t);
   }
   return false;
 }
@@ -201,9 +205,9 @@ function isAuthorizedPreviewCredTarget(senderOrigin, senderHost, targetUrl) {
   if (senderOrigin && targetUrl.origin === senderOrigin) return true;
   const s = String(senderHost || '').toLowerCase();
   const t = String(targetUrl.hostname || '').toLowerCase();
-  // Ketangpai PluginApp previews live on document/openapiv5/www.ketangpai.com (never attach creds to OSS attachment hosts)
-  if (isHostInDomain(s, 'ketangpai.com') && isHostInDomain(t, 'ketangpai.com')) {
-    return !isHostInDomain(t, 'attachments.ketangpai.com');
+  // Ketangpai PluginApp previews live on document/openapiv5/www.ketangpai.{com,cn} (never attach creds to OSS attachment hosts)
+  if (isKetangpaiHost(s) && isKetangpaiHost(t)) {
+    return !isHostInDomain(t, 'attachments.ketangpai.com') && !isHostInDomain(t, 'attachments.ketangpai.cn');
   }
   return false;
 }

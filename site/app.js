@@ -84,10 +84,10 @@
   // 1. Bind config text placeholders
   function bindConfigValues() {
     var map = {
-      version: cfg.version || 'v1.4.0',
-      updatedAt: cfg.updatedAt || '2026-12-22',
-      supportedPlatforms: cfg.supportedPlatforms || '集美大学智慧教学平台（kt.jmu.edu.cn） · 课堂派',
-      zipFileName: downloads.zipFileName || 'SlideSaver-v1.4.0.zip',
+      version: cfg.version || 'v1.4.1',
+      updatedAt: cfg.updatedAt || '2026-12-23',
+      supportedPlatforms: cfg.supportedPlatforms || '集美大学智慧教学平台（kt.jmu.edu.cn） · 课堂派（*.ketangpai.com / *.ketangpai.cn）',
+      zipFileName: downloads.zipFileName || 'SlideSaver-v1.4.1.zip',
       zipSizeHint: downloads.zipSizeHint || '约 294 KB · 含完整离线扩展包'
     };
 
@@ -101,8 +101,8 @@
 
     var zipUrl = isSafeAssetOrHttpUrl(downloads.zipUrl)
       ? downloads.zipUrl.trim()
-      : './downloads/SlideSaver-v1.4.0.zip';
-    var zipFile = downloads.zipFileName || 'SlideSaver-v1.4.0.zip';
+      : './downloads/SlideSaver-v1.4.1.zip';
+    var zipFile = downloads.zipFileName || 'SlideSaver-v1.4.1.zip';
     var zipBtns = [document.getElementById('hero-zip-btn'), document.getElementById('banner-zip-btn')];
     for (var z = 0; z < zipBtns.length; z++) {
       if (!zipBtns[z]) continue;
@@ -516,7 +516,7 @@
 
     var lines = [
       '【SlideSaver ' + typeVal + '】',
-      '版本：' + (cfg.version || 'v1.4.0'),
+      '版本：' + (cfg.version || 'v1.4.1'),
       '环境：' + browserVal,
       '说明：' + descVal
     ];

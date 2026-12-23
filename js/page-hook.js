@@ -50,6 +50,16 @@
     connection: 1
   };
 
+  function isKetangpaiHost(host) {
+    var h = String(host || '').toLowerCase();
+    return (
+      h === 'ketangpai.com' ||
+      h.endsWith('.ketangpai.com') ||
+      h === 'ketangpai.cn' ||
+      h.endsWith('.ketangpai.cn')
+    );
+  }
+
   function isTrustedPlatformApiUrl(rawUrl) {
     if (typeof rawUrl !== 'string' || !rawUrl) return false;
     try {
@@ -60,8 +70,7 @@
       return (
         host === 'jmu.edu.cn' ||
         host.endsWith('.jmu.edu.cn') ||
-        host === 'ketangpai.com' ||
-        host.endsWith('.ketangpai.com')
+        isKetangpaiHost(host)
       );
     } catch (e) {
       return false;
@@ -71,6 +80,9 @@
   function getCanonicalApiOriginForPage() {
     var pageHost = (window.location.hostname || '').toLowerCase();
     if (pageHost === 'kt.jmu.edu.cn') return 'https://ktopenapi.jmu.edu.cn';
+    if (pageHost === 'ketangpai.cn' || pageHost.endsWith('.ketangpai.cn')) {
+      return 'https://openapiv5.ketangpai.cn';
+    }
     if (pageHost === 'ketangpai.com' || pageHost.endsWith('.ketangpai.com')) {
       return 'https://openapiv5.ketangpai.com';
     }
@@ -87,8 +99,8 @@
       if (pageHost === 'kt.jmu.edu.cn') {
         return apiHost === 'ktopenapi.jmu.edu.cn' || apiHost === 'kt.jmu.edu.cn';
       }
-      if (pageHost === 'ketangpai.com' || pageHost.endsWith('.ketangpai.com')) {
-        return apiHost === 'ketangpai.com' || apiHost.endsWith('.ketangpai.com');
+      if (isKetangpaiHost(pageHost)) {
+        return isKetangpaiHost(apiHost);
       }
       return false;
     } catch (e) {

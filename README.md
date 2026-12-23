@@ -11,7 +11,7 @@
 [![Edge Add-ons](https://img.shields.io/badge/Edge%20%E6%89%A9%E5%B1%95%E5%95%86%E5%BA%97-%E4%B8%80%E9%94%AE%E5%AE%89%E8%A3%85-0078D7?style=flat-square&logo=microsoftedge&logoColor=white)](https://microsoftedge.microsoft.com/addons/detail/slidesaver-%C2%B7-%E6%99%BA%E6%85%A7%E6%95%99%E5%AD%A6-ppt-%E4%B8%8E%E6%B5%8B%E8%AF%95/ekcphcenjnjhohpmcfoedaoflkbbampd?hl=zh-CN)
 [![Chrome Web Store](https://img.shields.io/badge/Chrome%20%E5%BA%94%E7%94%A8%E5%95%86%E5%BA%97-%E4%B8%80%E9%94%AE%E5%AE%89%E8%A3%85-0F766E?style=flat-square&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/slidesaver-%C2%B7-%E6%99%BA%E6%85%A7%E6%95%99%E5%AD%A6-ppt-%E4%B8%8E%E6%B5%8B%E8%AF%95/djhelammfaaejbjocgphmhmlbofbcbeg?hl=zh-CN)
 [![Website](https://img.shields.io/badge/%E5%AE%98%E7%BD%91-slidesaver.pages.dev-2563EB?style=flat-square&logo=cloudflarepages&logoColor=white)](https://slidesaver.pages.dev/)
-![Version](https://img.shields.io/badge/version-v1.4.0-2563EB?style=flat-square)
+![Version](https://img.shields.io/badge/version-v1.4.1-2563EB?style=flat-square)
 ![Browser](https://img.shields.io/badge/Chrome%20%7C%20Edge-Manifest%20V3-0EA5E9?style=flat-square)
 ![Privacy](https://img.shields.io/badge/100%25-%E6%9C%AC%E5%9C%B0%E5%A4%84%E7%90%86-10B981?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-6366F1?style=flat-square)
@@ -32,7 +32,7 @@
 
 ---
 
-SlideSaver 是一款轻量、免费、开源的 Chrome / Edge 浏览器扩展，专为 **集美大学智慧教学平台（`kt.jmu.edu.cn`）** 与 **课堂派（`ketangpai.com`）** 的日常学习与期末复习打造。所有文档合成、排版与提醒整理均在你的本地浏览器完成，无任何后端服务器与数据上传。
+SlideSaver 是一款轻量、免费、开源的 Chrome / Edge 浏览器扩展，专为 **集美大学智慧教学平台（`kt.jmu.edu.cn`）** 与 **课堂派（`ketangpai.com` / `ketangpai.cn`）** 的日常学习与期末复习打造。所有文档合成、排版与提醒整理均在你的本地浏览器完成，无任何后端服务器与数据上传。
 
 > **重要免责声明与版权归属**：SlideSaver 为独立第三方本地学习辅助工具，与集美大学、课堂派及任何高校或平台均无隶属关系。通过本扩展导出的所有课件、试题与讲义，**版权均完整归属于原授课教师及权利人**，**仅限本人日常学习与期末复习使用，严禁任何商业传播、付费倒卖或公开二次分发**；因违规使用引发的一切师生纠纷、校纪处分、账号受限及法律责任，均由使用者本人独立承担，与作者完全无关。下载或使用即视为同意完整 **[免责声明、版权归属与使用协议（DISCLAIMER.md）](./DISCLAIMER.md)**（如权利人认为涉及合法权益，请随时联系邮箱核实并在 24–48 小时内配合处理）。
 
@@ -74,7 +74,7 @@ SlideSaver 是一款轻量、免费、开源的 Chrome / Edge 浏览器扩展，
 
 - **一键拉取当前课程资料**：支持按文件名/后缀搜索、多选/全选、复制预览链接、新标签打开预览、单个下载与顺序批量下载；
 - **文件夹浏览与递归下载**：支持双击进入子文件夹浏览、面包屑一键返回上级，也支持对任意文件夹一键递归下载内部全部文件（含多层子目录）；
-- **双平台原生适配**：原生兼容集美大学智慧教学平台（`kt.jmu.edu.cn` / `ktopenapi.jmu.edu.cn` / `ktoss.jmu.edu.cn`）与公版课堂派（`*.ketangpai.com`），支持仅在线预览文档直链提取、转码视频 `.mp4` 扩展名自动修正，并与现有 **`✓ 已导出`** 历史标记无缝打通。
+- **双平台原生适配**：原生兼容集美大学智慧教学平台（`kt.jmu.edu.cn` / `ktopenapi.jmu.edu.cn` / `ktoss.jmu.edu.cn`）与公版课堂派（`*.ketangpai.com` / `*.ketangpai.cn`），支持仅在线预览文档直链提取、转码视频 `.mp4` 扩展名自动修正，并与现有 **`✓ 已导出`** 历史标记无缝打通。
 
 ---
 
@@ -98,7 +98,7 @@ SlideSaver 是一款轻量、免费、开源的 Chrome / Edge 浏览器扩展，
 
 > 离线安装包与 Edge / Chrome 官方商店版功能完全一致。
 
-1. **下载扩展包**：前往 **[SlideSaver 官网（slidesaver.pages.dev）](https://slidesaver.pages.dev/)** 一键下载最新版 `SlideSaver-v1.4.0.zip`（内含 45 秒中文配音视频教程与图文引导），并解压到常用文件夹（注意：离线加载模式下解压后的文件夹不要删除或移动）。
+1. **下载扩展包**：前往 **[SlideSaver 官网（slidesaver.pages.dev）](https://slidesaver.pages.dev/)** 一键下载最新版 `SlideSaver-v1.4.1.zip`（内含 45 秒中文配音视频教程与图文引导），并解压到常用文件夹（注意：离线加载模式下解压后的文件夹不要删除或移动）。
    - *也可以点击本仓库右侧的 [Releases](../../releases) 或上方 `Code` → `Download ZIP` 下载。*
 2. **打开扩展管理页**：
    - Chrome 地址栏输入：`chrome://extensions/`
@@ -110,7 +110,7 @@ SlideSaver 是一款轻量、免费、开源的 Chrome / Edge 浏览器扩展，
 
 ## 欢迎申请适配你的学校
 
-SlideSaver 目前原生支持 **集美大学智慧教学平台（`kt.jmu.edu.cn`）** 与 **课堂派（`*.ketangpai.com`）**。
+SlideSaver 目前原生支持 **集美大学智慧教学平台（`kt.jmu.edu.cn`）** 与 **课堂派（`*.ketangpai.com` / `*.ketangpai.cn`）**。
 
 如果你的学校也使用同款智慧教学平台（如独立校内域名部署的课堂派系平台），欢迎提交 **[New Issue](../../issues/new)** 申请适配，只需提供：
 1. 学校名称与平台登录页域名（例如 `https://kt.xxx.edu.cn`）；
@@ -123,7 +123,7 @@ SlideSaver 目前原生支持 **集美大学智慧教学平台（`kt.jmu.edu.cn`
 ## 隐私与安全
 
 - **100% 本地运行**：无自建服务器、无数据上传、无埋点统计。
-- **最小权限原则**：仅申请 `storage`（本机保存偏好、已导出历史与轻量待办缓存）及 5 个受限的 HTTPS 域名权限用于拉取课件与试题附图。
+- **最小权限原则**：仅申请 `storage`（本机保存偏好、已导出历史与轻量待办缓存）及 6 个受限的 HTTPS 域名权限用于拉取课件、资料与试题附图。
 - 完整的本机存储键名、后台请求策略与脱敏诊断说明，请查看 **[隐私说明 (PRIVACY.md)](./PRIVACY.md)**。
 
 ---

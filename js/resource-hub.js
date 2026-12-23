@@ -31,9 +31,14 @@
     return h === d || h.endsWith('.' + d);
   }
 
+  function isKetangpaiHost(host) {
+    var h = String(host || '').toLowerCase();
+    return isHostInDomain(h, 'ketangpai.com') || isHostInDomain(h, 'ketangpai.cn');
+  }
+
   function isClassroomHost(host) {
     var h = String(host || '').toLowerCase();
-    return h === 'kt.jmu.edu.cn' || h === 'ktopenapi.jmu.edu.cn' || isHostInDomain(h, 'ketangpai.com');
+    return h === 'kt.jmu.edu.cn' || h === 'ktopenapi.jmu.edu.cn' || isKetangpaiHost(h);
   }
 
   function isPlatformResourceHost(host) {
@@ -56,6 +61,7 @@
     return (
       h === 'ktoss.jmu.edu.cn' ||
       isHostInDomain(h, 'attachments.ketangpai.com') ||
+      isHostInDomain(h, 'attachments.ketangpai.cn') ||
       isHostInDomain(h, 'aliyuncs.com') ||
       isHostInDomain(h, 'myqcloud.com')
     );
@@ -66,7 +72,10 @@
       var u = typeof urlObjOrStr === 'string' ? new URL(urlObjOrStr) : urlObjOrStr;
       if (!u || !u.hostname) return false;
       var h = u.hostname.toLowerCase();
-      if (isHostInDomain(h, 'downloadv5.ketangpai.com') && /^\/File\/download\//i.test(u.pathname)) {
+      if (
+        (isHostInDomain(h, 'downloadv5.ketangpai.com') || isHostInDomain(h, 'downloadv5.ketangpai.cn')) &&
+        /^\/File\/download\//i.test(u.pathname)
+      ) {
         return true;
       }
       if (isClassroomHost(h) && /\/File\/download\//i.test(u.pathname)) {
@@ -320,6 +329,7 @@
 
       var isAliyunSignedHost =
         isHostInDomain(h, 'attachments.ketangpai.com') ||
+        isHostInDomain(h, 'attachments.ketangpai.cn') ||
         isHostInDomain(h, 'aliyuncs.com');
       if (!isAliyunSignedHost && !hasAliKey) {
         return null;

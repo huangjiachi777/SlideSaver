@@ -379,7 +379,7 @@
       chrome.tabs.sendMessage(tab.id, { action: 'GET_STATUS' }, function (resp) {
         if (chrome.runtime.lastError || !resp) {
           renderIdle(
-            '当前标签页未启用插件。请切换到 kt.jmu.edu.cn 或 ketangpai.com 页面使用（如刚装好插件请刷新该页）。',
+            '当前标签页未启用插件。请切换到 kt.jmu.edu.cn、ketangpai.com 或 ketangpai.cn 页面使用（如刚装好插件请刷新该页）。',
             true
           );
           return;
