@@ -36,9 +36,22 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="./install.html" class="btn btn-primary btn-sm">下载与教程</a>
+        <a href="./install.html" class="btn btn-primary btn-sm">获取扩展</a>
       </div>
+
+      <button type="button" class="nav-menu-btn" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobile-nav-drawer">
+        <span class="menu-bars" aria-hidden="true"><i></i><i></i></span>
+      </button>
     </div>
+
+    <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="移动端导航" aria-hidden="true">
+      <div class="container mobile-nav-inner">
+        <a href="./index.html" class="is-current" aria-current="page"><span>首页</span><span class="mnav-arrow">→</span></a>
+        <a href="./install.html"><span>下载与安装教程</span><span class="mnav-arrow">→</span></a>
+        <a href="./help.html"><span>常见问题与反馈</span><span class="mnav-arrow">→</span></a>
+        <a href="./privacy.html"><span>隐私与免责声明</span><span class="mnav-arrow">→</span></a>
+      </div>
+    </nav>
   </header>
 
   <main id="top">
@@ -65,13 +78,13 @@
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-              <span>Edge 商店一键安装</span>
+              <span>Edge 商店<span class="hide-xs">一键</span>安装</span>
             </a>
             <a id="hero-chrome-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-teal btn-lg is-hidden">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-              <span>Chrome 商店一键安装</span>
+              <span>Chrome 商店<span class="hide-xs">一键</span>安装</span>
             </a>
             <a id="hero-zip-btn" href="./downloads/SlideSaver-v1.4.0.zip" download class="btn btn-primary btn-lg">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">

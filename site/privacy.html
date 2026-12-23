@@ -13,6 +13,7 @@
       <a href="./index.html" class="brand">
         <img src="./assets/logo.png" alt="SlideSaver Logo" class="brand-logo" />
         <span class="brand-name">SlideSaver</span>
+        <span class="version-pill" data-bind="version">v1.4.0</span>
       </a>
 
       <nav class="nav-links" aria-label="主导航">
@@ -23,15 +24,38 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="#disclaimer" class="btn btn-secondary btn-sm">免责声明</a>
-        <a href="#privacy" class="btn btn-secondary btn-sm">隐私说明</a>
+        <a href="./install.html" class="btn btn-primary btn-sm">获取扩展</a>
       </div>
+
+      <button type="button" class="nav-menu-btn" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobile-nav-drawer">
+        <span class="menu-bars" aria-hidden="true"><i></i><i></i></span>
+      </button>
     </div>
+
+    <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="移动端导航" aria-hidden="true">
+      <div class="container mobile-nav-inner">
+        <a href="./index.html"><span>首页</span><span class="mnav-arrow">→</span></a>
+        <a href="./install.html"><span>下载与安装教程</span><span class="mnav-arrow">→</span></a>
+        <a href="./help.html"><span>常见问题与反馈</span><span class="mnav-arrow">→</span></a>
+        <a href="./privacy.html" class="is-current" aria-current="page"><span>隐私与免责声明</span><span class="mnav-arrow">→</span></a>
+      </div>
+    </nav>
   </header>
 
   <main class="privacy-main">
     <div class="container container-narrow">
       <article class="privacy-article">
+        <div class="privacy-quick-bar">
+          <div class="breadcrumb">
+            <a href="./index.html">首页</a>
+            <span>/</span>
+            <span>隐私与免责声明</span>
+          </div>
+          <div class="privacy-quick-links">
+            <a href="#disclaimer" class="btn btn-secondary btn-xs">免责声明</a>
+            <a href="#privacy" class="btn btn-secondary btn-xs">隐私说明</a>
+          </div>
+        </div>
         <h1 id="disclaimer">SlideSaver 免责声明、版权归属与隐私说明</h1>
         <p class="legal-meta">生效与更新日期：2026-12-21 · 适用范围：SlideSaver 浏览器扩展、官网及全部开源分发文件</p>
 
@@ -168,11 +192,22 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-left"><strong>SlideSaver</strong> · 100% 本地处理 · 仅限个人学习复习，严禁商业传播 · 版权归授课教师所有</div>
+      <div class="footer-left">
+        <strong>SlideSaver</strong>
+        <span>· 100% 本地运行 · 仅限个人学习复习 · 尊重教师版权</span>
+      </div>
       <div class="footer-right">
-        <a href="./index.html">返回官网首页</a>
+        <a href="./index.html">首页</a>
+        <a href="./install.html">安装教程</a>
+        <a href="./help.html">帮助与反馈</a>
+        <a id="footer-github-link" href="#" target="_blank" rel="noopener noreferrer" class="is-hidden">GitHub</a>
       </div>
     </div>
   </footer>
+
+  <div id="site-toast" class="site-toast" role="status" aria-live="polite"></div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>
