@@ -99,10 +99,13 @@
       }
     }
 
+    var zipFile = downloads.zipFileName || 'SlideSaver-v1.4.1.zip';
     var zipUrl = isSafeAssetOrHttpUrl(downloads.zipUrl)
       ? downloads.zipUrl.trim()
-      : './downloads/SlideSaver-v1.4.1.zip';
-    var zipFile = downloads.zipFileName || 'SlideSaver-v1.4.1.zip';
+      : '/dl/' + zipFile;
+    if (window.location.protocol === 'file:' && /^\/dl\//.test(zipUrl)) {
+      zipUrl = './downloads/' + zipFile;
+    }
     var zipBtns = [document.getElementById('hero-zip-btn'), document.getElementById('banner-zip-btn')];
     for (var z = 0; z < zipBtns.length; z++) {
       if (!zipBtns[z]) continue;

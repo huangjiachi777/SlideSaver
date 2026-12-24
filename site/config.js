@@ -15,9 +15,9 @@ window.SLIDESAVER_SITE_CONFIG = {
   // 下载与商店链接
   downloads: {
     // 离线 ZIP 下载地址：
-    // 1) 部署前运行 scripts/pack-extension.ps1 生成 ZIP 后，可放到 GitHub Releases 或 site/downloads/ 目录
-    // 2) 推荐填 GitHub Releases 直链，例如：'https://github.com/你的用户名/SlideSaver/releases/latest/download/SlideSaver-v1.4.1.zip'
-    zipUrl: './downloads/SlideSaver-v1.4.1.zip',
+    // 1) 部署前运行 scripts/pack-extension.ps1 生成 ZIP 到 site/downloads/ 目录
+    // 2) 线上走 /dl/SlideSaver-vX.Y.Z.zip（由 Cloudflare Pages Function 同站直连返回，并在 D1 中做匿名累计计数）
+    zipUrl: '/dl/SlideSaver-v1.4.1.zip',
     zipFileName: 'SlideSaver-v1.4.1.zip',
     zipSizeHint: '约 294 KB · 含完整离线扩展包',
 
